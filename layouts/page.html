@@ -2,21 +2,13 @@
 {{ $content := .Content }}
 {{ $heads := slice }}{{ $seen := dict }}
 {{ range (.Store.Get "heads" | default slice) }}{{ if not (index $seen .id) }}{{ $heads = $heads | append . }}{{ $seen = merge $seen (dict .id true) }}{{ end }}{{ end }}
-{{ $outline := "" }}
+{{ $outline := "" }}{{ $rail := "" }}
 {{ $depth := int (.Params.toc_depth | default site.Params.tocDepth | default 2) }}
 {{ $expand := int (.Params.toc_expand | default site.Params.tocExpand | default 1) }}
 {{ $shown := slice }}{{ range $heads }}{{ if le .level (add $depth 1) }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
-{{ if and (ge (len $heads) 2) (ge (len $shown) 1) }}{{ $outline = partial "outline.html" (dict "heads" $shown "expand" $expand) }}{{ end }}
+{{ if and (ge (len $heads) 2) (ge (len $shown) 1) }}{{ $outline = partial "outline.html" (dict "heads" $shown "expand" $expand) }}{{ $rail = partial "outline-rail.html" (dict "heads" $shown) }}{{ end }}
 <div class="postpage">
-  {{ with $outline }}
-  <aside class="sidetoc" aria-label="{{ T "on_this_page" }}">
-    <nav>
-      <p class="lbl">{{ T "on_this_page" }}</p>
-      {{ . }}
-      <p class="top"><a href="#top">↑ {{ T "back_to_top" }}</a></p>
-    </nav>
-  </aside>
-  {{ end }}
+  {{ with $rail }}<nav class="sidetoc" aria-label="{{ T "on_this_page" }}">{{ . }}</nav>{{ end }}
   {{ with .Parent }}{{ if not .IsHome }}<p class="prompt"><a href="{{ .RelPermalink }}">←&#xFE0E; {{ .Title }}</a></p>{{ end }}{{ end }}
   <article lang="{{ .Language.Lang }}">
     <header class="posthead">

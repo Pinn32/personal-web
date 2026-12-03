@@ -1,0 +1,6 @@
+{{- /* flat list for the right-hand rail: one bar per heading, title shown on hover */ -}}
+<ol>
+{{- range .heads }}
+  <li class="l{{ .level }}"><a href="#{{ .id }}"><span class="t">{{ with .num }}{{ . }} {{ end }}{{ .text }}</span><i></i></a></li>
+{{- end }}
+</ol>

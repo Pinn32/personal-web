@@ -57,7 +57,8 @@ layouts/
   home.json               search index (blogs, projects, tutorials) fetched on first search
   _partials/header.html   >_ pinn.xu, 4-item nav, search / language / theme buttons
   _partials/card.html     list card;  tags.html  tag links;  stats.html  reading time + words
-  _partials/outline.html  nested <ol> for the outline and the folded "contents"
+  _partials/outline.html  nested <ol> for the folded "contents" (<1160px)
+  _partials/outline-rail.html  flat bar list for the right-hand outline rail (>=1160px)
   _markup/render-heading.html    section numbers (h2 "1", h3 "1.1") + collects the outline
   _markup/render-codeblock.html  .codeblk with title bar + copy button; mermaid → diagram
   _markup/render-table.html      wraps tables in .tablewrap (horizontal scroll on phones)
@@ -82,7 +83,7 @@ aliases: [/blogs/old-slug/]   # language-relative; Hugo adds /en/ or /zh/
 numbered: false           # optional; turns off section numbers (about page)
 libs: [plotly-py]         # set by the importer; loads self-hosted chart libs (plotly-py, plotly-r)
 toc_depth: 2             # outline levels: 1 = sections only, 2 = + subsections (site default `tocDepth` in hugo.toml)
-toc_expand: 1            # 1 = subsections open only for the section being read, 2 = all open (site default `tocExpand`); imported from Quarto toc-depth / toc-expand
+toc_expand: 1            # 1 = subsections open only for the section being read, 2 = all open (site default `tocExpand`; only affects the folded "contents" on narrow screens, the right rail always lists every shown level); imported from Quarto toc-depth / toc-expand
 ```
 
 Headings: `##` and `###` are numbered and listed in the outline; `{.unnumbered}` skips one.
@@ -94,7 +95,7 @@ Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1.
 Reference mock-up (the source of truth for the look): https://claude.ai/artifact/Q5VNncPXhXUw2J8YHCN2DS (version 41).
 Plan doc: https://claude.ai/artifact/UeaDn7zyuMfKty9JWuNFbH
 
-**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones), one centred column of 68ch on every page. Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
+**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones), one centred column on every page: 68ch in English, 36 characters per line (`calc(36 * 1.02em)`, about 661px) in Chinese. Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
 
 **Colour.** Ink-paper neutrals and one bright sage accent, text clearly distinct from accent.
 Light: text `#101113` on `#f8f8f6`, muted `#4b4e55`, rule `#d6d6d1`, accent `#0b7f5a`.
@@ -173,3 +174,5 @@ Known loose ends:
 - The outline is built after `.Content` from headings the render hook stored in `.Store`; call `.Content` before reading `.Store.Get "heads"`.
 - The search index URL is derived from the site link in the header (`<lang>/index.json`); keep that link pointing at the language home.
 - In a cloud container, the proxy blocks some hosts (blog.qiaomu.ai, emrah.ca, blog.scaglio.id, tw93.fun, cdn.mcp32.com), so R2 images look broken in screenshots there; they load on Pinn's machine.
+
+**Outline rail (2026-12-03, from the demo).** From 1160px the post outline is a fixed Notion-style rail on the right: short bars at rest, full titles on hover (panel 224px, opens leftwards, never over the column), accent bar for the current section. Below 1160px it is the folded "contents" block. Do not put a transform on `main` (it would become the containing block of the fixed rail; the page fade is opacity only). Header: one row from 700px (site name, nav, tools), top padding 34px. Headings are larger: h1 2.35rem, h2 1.75rem, h3 1.4rem, h4 1.15rem.
