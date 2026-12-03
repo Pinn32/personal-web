@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+<script>try{var t=localStorage.getItem("pinn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+{{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ range .Params.libs }}{{ partial (printf "libs/%s.html" .) $ }}{{ end }}
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
+{{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+</head>
+<body>
+<div class="wrap" id="top">
+  {{ partial "header.html" . }}
+  <main>
+{{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <span>© {{ now.Year }} {{ site.Params.author }}</span>
+    <span>{{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">rss</a> · {{ end }}<a href="{{ site.Params.github }}">github</a> · <a href="{{ site.Params.linkedin }}">linkedin</a></span>
+  </footer>
+</div>
+
+<dialog id="search" aria-label="{{ T "search" }}">
+  <input id="q" type="search" placeholder="{{ T "search_placeholder" }}" autocomplete="off" aria-label="{{ T "search_placeholder" }}">
+  <ul id="results" role="listbox"></ul>
+  <p class="hint"><span>{{ T "hint_move" }}</span><span>{{ T "hint_open" }}</span><span>{{ T "hint_close" }}</span><span class="keys"><span id="kbdhint"></span> {{ T "hint_keys" }}</span></p>
+</dialog>
+<dialog id="lb"><button type="button" id="lbclose">{{ T "close" }} ✕</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+{{ $i18n := dict "search" (T "search") "none" (T "search_none") "dark" (T "to_dark") "light" (T "to_light") "filter" (T "filter_by_tag") "tag" (T "tag") "all" (T "all") "nothing" (T "nothing") "copy" (T "copy") "copied" (T "copied") "tagged" (T "count_tagged") "end" (T "count_end") "min" (T "min") "colon" (T "colon") }}
+<script id="i18n" type="application/json">{{ $i18n | jsonify | safeJS }}</script>
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ if .Store.Get "mermaid" }}<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script>{{ end }}
+</body>
+</html>

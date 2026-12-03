@@ -1,0 +1,9 @@
+{{- $st := partial "stats.html" . -}}
+<div class="card" data-date="{{ .Date.Format "2006-01-02" }}" data-title="{{ .Title }}" data-tags="{{ .Params.tags | default slice | jsonify }}">
+  <div class="body">
+    <a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <div class="info"><span>{{ .Date.Format "2006-01-02" }}</span>{{ if and (ne .Section "projects") (not .Params.needsExport) }}<span class="sep">{{ $st.min }} {{ T "min" }}</span>{{ end }}</div>
+    {{ partial "tags.html" . }}
+  </div>
+  {{ if .Params.cover }}<img src="{{ partial "coverurl.html" . }}" alt="" loading="lazy" width="300" height="200">{{ end }}
+</div>

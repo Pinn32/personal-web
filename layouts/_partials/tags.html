@@ -1,0 +1,2 @@
+{{- $base := .CurrentSection.RelPermalink -}}
+{{- with .Params.tags }}<span class="tags">{{ range . }}<a class="tag" href="{{ $base }}?tag={{ . | urlquery }}" data-tag="{{ . }}"><span class="hs">#</span>{{ . }}</a>{{ end }}</span>{{ end -}}

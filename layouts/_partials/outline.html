@@ -1,0 +1,16 @@
+{{- /* nested list of h2/h3 collected by the heading render hook */ -}}
+{{- $open := false -}}{{- $sub := false -}}
+<ol data-expand="{{ .expand }}">
+{{- range .heads -}}
+  {{- if eq .level 2 -}}
+    {{- if $sub }}</ol>{{ $sub = false }}{{ end -}}
+    {{- if $open }}</li>{{ end -}}
+    <li><a href="#{{ .id }}">{{ with .num }}{{ . }} {{ end }}{{ .text }}</a>{{ $open = true -}}
+  {{- else -}}
+    {{- if not $open }}<li>{{ $open = true }}{{ end -}}
+    {{- if not $sub }}<ol>{{ $sub = true }}{{ end -}}
+    <li><a href="#{{ .id }}">{{ with .num }}{{ . }} {{ end }}{{ .text }}</a></li>
+  {{- end -}}
+{{- end -}}
+{{- if $sub }}</ol>{{ end }}{{ if $open }}</li>{{ end -}}
+</ol>

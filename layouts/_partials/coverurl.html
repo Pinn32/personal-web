@@ -1,0 +1,1 @@
+{{- with .Params.cover }}{{ if or (hasPrefix . "http") (hasPrefix . "/") }}{{ . }}{{ else }}{{ $.RelPermalink }}{{ . }}{{ end }}{{ end -}}

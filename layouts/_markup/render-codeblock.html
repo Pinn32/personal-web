@@ -1,0 +1,10 @@
+{{- if eq .Type "out" -}}
+<pre class="out">{{ .Inner | htmlUnescape }}</pre>
+{{- else if eq .Type "mermaid" -}}
+{{- .Page.Store.Set "mermaid" true -}}
+<figure class="diagram"><pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre></figure>
+{{- else -}}
+{{- $title := .Attributes.title | default .Type | default "text" -}}
+{{- $r := transform.HighlightCodeBlock . -}}
+<div class="codeblk"><div class="bar"><span>{{ $title }}</span><button type="button" class="copy">{{ T "copy" }}</button></div><pre class="chroma"><code>{{ $r.Inner }}</code></pre></div>
+{{- end -}}

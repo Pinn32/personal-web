@@ -1,0 +1,5 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "blogs" "projects" "tutorials") -}}
+  {{- $items = $items | append (dict "k" (T (printf "kind_%s" .Section)) "t" .Title "d" .Description "g" (.Params.tags | default slice) "u" .RelPermalink "date" (.Date.Format "2006-01-02")) -}}
+{{- end -}}
+{{- $items | jsonify -}}

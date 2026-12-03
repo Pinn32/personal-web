@@ -1,0 +1,4 @@
+{{- /* math is typeset at build time as MathML: no scripts, no fonts */ -}}
+{{- $display := eq .Type "block" -}}
+{{- $m := transform.ToMath .Inner (dict "output" "mathml" "displayMode" $display) -}}
+{{- if $display }}<div class="eq">{{ $m }}</div>{{ else }}{{ $m }}{{ end -}}

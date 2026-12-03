@@ -1,0 +1,6 @@
+{{- /* reading time: English words at 200 wpm plus Chinese characters at 300 per minute */ -}}
+{{- $plain := .Plain -}}
+{{- $zh := len (findRE `\p{Han}` $plain) -}}
+{{- $en := len (findRE `[A-Za-z0-9][A-Za-z0-9'’-]*` $plain) -}}
+{{- $min := math.Max 1 (math.Ceil (add (div (float $en) 200.0) (div (float $zh) 300.0))) -}}
+{{- return (dict "min" (int $min) "words" (add $en $zh)) -}}

@@ -1,0 +1,12 @@
+{{- /* Plotly widgets written by R (htmlwidgets). Same files Quarto bundled. */ -}}
+{{ $b := "libs/htmlwidgets/" }}
+<link rel="stylesheet" href="{{ print $b "fill.css" | relURL }}">
+<link rel="stylesheet" href="{{ print $b "crosstalk.min.css" | relURL }}">
+<link rel="stylesheet" href="{{ print $b "plotly-htmlwidgets.css" | relURL }}">
+<script src="{{ print $b "htmlwidgets.js" | relURL }}"></script>
+<script src="{{ "libs/plotly/plotly.min.js" | relURL }}"></script>
+<script src="{{ "libs/plotly-fit.js" | relURL }}"></script>
+<script src="{{ print $b "plotly.js" | relURL }}"></script>
+<script src="{{ print $b "typedarray.min.js" | relURL }}"></script>
+<script src="{{ print $b "jquery.min.js" | relURL }}"></script>
+<script src="{{ print $b "crosstalk.min.js" | relURL }}"></script>

@@ -1,0 +1,22 @@
+{{- /* Section numbers for h2/h3. A page can be rendered more than once, so each heading's number is stored by id and reused. */ -}}
+{{- $unnum := or (in (.Attributes.class | default "") "unnumbered") (eq .Page.Params.numbered false) -}}
+{{- $num := "" -}}
+{{- if and (ge .Level 2) (le .Level 3) -}}
+  {{- $known := index (.Page.Store.Get "nums" | default dict) .Anchor -}}
+  {{- if $known -}}
+    {{- $num = strings.TrimPrefix "n" $known -}}
+  {{- else -}}
+    {{- if not $unnum -}}
+      {{- if eq .Level 2 -}}
+        {{- .Page.Store.Add "h2" 1 -}}{{- .Page.Store.Set "h3" 0 -}}
+        {{- $num = string (.Page.Store.Get "h2") -}}
+      {{- else -}}
+        {{- .Page.Store.Add "h3" 1 -}}
+        {{- $num = printf "%d.%d" (.Page.Store.Get "h2" | default 0) (.Page.Store.Get "h3") -}}
+      {{- end -}}
+    {{- end -}}
+    {{- .Page.Store.SetInMap "nums" .Anchor (printf "n%s" $num) -}}
+    {{- .Page.Store.Add "heads" (slice (dict "id" .Anchor "level" .Level "num" $num "text" .PlainText)) -}}
+  {{- end -}}
+{{- end -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>{{ with $num }}<span class="num">{{ . }}</span>{{ end }}{{ .Text }}</h{{ .Level }}>

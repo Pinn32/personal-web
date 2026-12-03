@@ -1,0 +1,19 @@
+{{- $sec := .Section -}}
+{{- if and .IsPage (not .Section) }}{{ $sec = .File.ContentBaseName }}{{ end -}}
+{{- $other := index (where hugo.Sites "Language.Lang" "ne" .Language.Lang) 0 -}}
+{{- $otherURL := $other.Home.RelPermalink -}}
+{{- range .Translations }}{{ $otherURL = .RelPermalink }}{{ end -}}
+<header>
+  <a class="site" href="{{ site.Home.RelPermalink }}"><span class="mk" aria-hidden="true">&gt;_</span>pinn.xu</a>
+  <nav aria-label="Sections">
+    {{- range slice "projects" "tutorials" "blogs" "about" }}
+    {{- $p := site.GetPage (printf "/%s" .) }}
+    <a href="{{ with $p }}{{ .RelPermalink }}{{ end }}"{{ if eq $sec . }} aria-current="page"{{ end }}>{{ T . }}</a>
+    {{- end }}
+  </nav>
+  <div class="tools">
+    <button type="button" id="searchbtn" class="iconbtn" aria-label="{{ T "search" }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+    <a id="lang" href="{{ $otherURL }}" lang="{{ $other.Language.Lang }}" title="{{ T "switch_lang" }}" aria-label="{{ T "switch_lang" }}"><span>{{ $other.Language.Label }}</span></a>
+    <button type="button" id="theme" class="iconbtn" aria-label="{{ T "to_dark" }}"></button>
+  </div>
+</header>

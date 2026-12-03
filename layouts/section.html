@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ $pages := .RegularPages.ByDate.Reverse }}
+{{ $n := len $pages }}
+{{ $one := T (printf "count_%s_one" .Section) }}{{ $many := T (printf "count_%s_many" .Section) }}
+<h1>{{ .Title }}</h1>
+<p class="lede listlede">{{ .Description }} <span id="count" data-one="{{ $one }}" data-many="{{ $many }}">{{ replace (cond (eq $n 1) $one $many) "{n}" (string $n) }}{{ T "count_end" }}</span></p>
+<aside class="tagside" id="ctl" aria-label="{{ T "sort" }} / {{ T "tag" }}" hidden>
+  <div class="filterbar sortbar" role="group" aria-label="{{ T "sort" }}"><span class="lbl">{{ T "sort" }}{{ T "colon" }}</span>
+    <button type="button" data-s="new" aria-pressed="true">{{ T "newest" }}</button>
+    <button type="button" data-s="old">{{ T "oldest" }}</button>
+    <button type="button" data-s="title">{{ T "by_title" }}</button>
+  </div>
+  <div class="filterbar tagbar" id="tagbar" role="group" aria-label="{{ T "filter_by_tag" }}"></div>
+</aside>
+<div id="list">
+{{ range $pages.GroupByDate "2006" }}
+  <p class="year">{{ .Key }}<span>{{ len .Pages }}</span></p>
+  <div class="cards">{{ range .Pages }}{{ partial "card.html" . }}{{ end }}</div>
+{{ end }}
+</div>
+{{ end }}

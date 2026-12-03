@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $content := .Content }}
+{{ $heads := slice }}{{ $seen := dict }}
+{{ range (.Store.Get "heads" | default slice) }}{{ if not (index $seen .id) }}{{ $heads = $heads | append . }}{{ $seen = merge $seen (dict .id true) }}{{ end }}{{ end }}
+{{ $outline := "" }}
+{{ $depth := int (.Params.toc_depth | default site.Params.tocDepth | default 2) }}
+{{ $expand := int (.Params.toc_expand | default site.Params.tocExpand | default 1) }}
+{{ $shown := slice }}{{ range $heads }}{{ if le .level (add $depth 1) }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
+{{ if and (ge (len $heads) 2) (ge (len $shown) 1) }}{{ $outline = partial "outline.html" (dict "heads" $shown "expand" $expand) }}{{ end }}
+<div class="postpage">
+  {{ with $outline }}
+  <aside class="sidetoc" aria-label="{{ T "on_this_page" }}">
+    <nav>
+      <p class="lbl">{{ T "on_this_page" }}</p>
+      {{ . }}
+      <p class="top"><a href="#top">↑ {{ T "back_to_top" }}</a></p>
+    </nav>
+  </aside>
+  {{ end }}
+  {{ with .Parent }}{{ if not .IsHome }}<p class="prompt"><a href="{{ .RelPermalink }}">←&#xFE0E; {{ .Title }}</a></p>{{ end }}{{ end }}
+  <article lang="{{ .Language.Lang }}">
+    <header class="posthead">
+      <h1>{{ .Title }}</h1>
+      {{ if not .Date.IsZero }}
+      {{ $st := partial "stats.html" . }}
+      <div class="info">
+        <span><span>{{ .Date.Format "2006-01-02" }}</span>{{ if not .Params.needsExport }} <span class="sep">{{ $st.min }} {{ T "min_read" }}</span> <span class="sep">{{ lang.FormatNumber 0 $st.words }} {{ T "words" }}</span>{{ end }}</span>
+        {{ range .Translations }}<a class="tag" href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}">{{ T "other_lang" }}</a>{{ end }}
+      </div>
+      {{ end }}
+      {{ with .Params.tags }}<div class="posttags">{{ partial "tags.html" $ }}</div>{{ end }}
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    {{ if .Params.cover }}<figure class="cover"><img src="{{ partial "coverurl.html" . }}" alt="" loading="lazy"></figure>{{ end }}
+    {{ with $outline }}<details class="toc"><summary>{{ T "contents" }}</summary>{{ . }}</details>{{ end }}
+    {{ $content }}
+  </article>
+  {{ if .Section }}
+  <div class="endnav">
+    <span>{{ with .NextInSection }}← <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</span>
+    <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> →{{ end }}</span>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

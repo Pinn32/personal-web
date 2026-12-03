@@ -1,0 +1,40 @@
+baseURL = "https://pinn32.github.io/"
+title = "pinn.xu"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[languages.en]
+  label = "EN"
+  weight = 1
+  contentDir = "content/en"
+[languages.zh]
+  label = "中"
+  weight = 2
+  contentDir = "content/zh"
+
+[params]
+  tocDepth = 2    # outline levels: 1 = sections only, 2 = sections + subsections
+  tocExpand = 1   # levels open by default: 1 = subsections open only for the section being read, 2 = all open
+  author = "Pinn (Aiqi) Xu"
+  github = "https://github.com/pinn32"
+  linkedin = "https://www.linkedin.com/in/pinn-aiqi-xu/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+    title = true
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [["$$", "$$"]]
+      inline = [["\\(", "\\)"]]
+[markup.highlight]
+  noClasses = false
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

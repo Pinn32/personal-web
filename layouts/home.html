@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="block whoami">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Description }}</p>
+</div>
+{{ $blogs := where site.RegularPages "Section" "blogs" }}
+{{ $projects := where site.RegularPages "Section" "projects" }}
+<div class="block">
+  <h2 class="sub">{{ T "latest_posts" }}</h2>
+  <ul class="rows">{{ range first 5 $blogs }}<li class="row"><a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="d">{{ .Date.Format "2006-01-02" }}</span></li>{{ end }}</ul>
+  <p class="more"><a href="{{ with site.GetPage "/blogs" }}{{ .RelPermalink }}{{ end }}">{{ T "all_posts" (len $blogs) }} →</a></p>
+</div>
+<div class="block">
+  <h2 class="sub">{{ T "recent_projects" }}</h2>
+  <ul class="rows">{{ range first 3 $projects }}<li class="row"><a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="d">{{ .Date.Format "2006-01-02" }}</span></li>{{ end }}</ul>
+  <p class="more"><a href="{{ with site.GetPage "/projects" }}{{ .RelPermalink }}{{ end }}">{{ T "all_projects" (len $projects) }} →</a></p>
+</div>
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* Plotly for Python outputs. They call require(["plotly"], fn), so plotly.js is loaded as a normal script and a tiny stand-in for require hands it over. */ -}}
+<script src="{{ "libs/plotly/plotly.min.js" | relURL }}"></script>
+<script src="{{ "libs/plotly-fit.js" | relURL }}"></script>
+<script>
+window.PlotlyConfig={MathJaxConfig:'local'};
+window.require=window.requirejs=function(deps,cb){if(cb)cb.apply(null,deps.map(function(d){return d==='plotly'?window.Plotly:window[d]}))};
+window.require.undef=window.require.config=function(){};
+</script>
