@@ -10,7 +10,7 @@ Last updated: 2026-12-03.
 
 ## 1. Working rules (read before doing anything)
 
-- **Git:** this folder is not a git repo yet. Don't commit, push or deploy for Pinn unless Pinn asks in so many words; leave changes uncommitted and say what changed. Pinn's commit prefixes, for describing changes: `dev:` `feat:` `fix:` `style:` `proj:` `ttl:` `blg:` `tool:` `contnt:` `media:`.
+- **Git:** repo `Pinn32/personal-web`, branch `main` (cloned at `/Users/pinn32/projects/personal-web`; Pinn also commits locally, so `git pull --rebase` before pushing). Commit or push only when Pinn asks; otherwise leave changes uncommitted and say what changed. Never write into `.github/` through device tools (protected). `demos/` is git-ignored (standalone design demos, e.g. `demos/chinese-serif-fonts.html`). Pinn's commit prefixes, for describing changes: `dev:` `feat:` `fix:` `style:` `proj:` `ttl:` `blg:` `tool:` `contnt:` `media:`.
 - **Browser:** when a browser is needed on Pinn's computer, use **Ego Lite**, not Chrome (no Claude in Chrome / Control Chrome). In a cloud container, use headless Playwright instead.
 - **No decoration:** every element must either carry information or do something. No fake terminal cursors or prompts, no placeholder boxes, no ornamental icons. The one allowed decoration is the green `>_` mark before `pinn.xu`.
 - **Content parity:** the migration must carry over *all* Quarto content: text, images, tags, descriptions, reading time, figure/table numbering and cross-refs, footnotes, outline, code blocks, callouts. Never drop content to make a template simpler.
@@ -23,7 +23,7 @@ Last updated: 2026-12-03.
 | Part | Choice |
 | --- | --- |
 | Generator | **Hugo** (built and tested with 0.170.0, the new template layout: `layouts/home.html`, `section.html`, `page.html`, `_partials/`, `_markup/`) |
-| Deploy (planned) | **GitHub Actions** → GitHub Pages. Not set up yet (see §6). |
+| Deploy | **GitHub Actions** (`.github/workflows/deploy.yml`, Hugo 0.170 extended, `--baseURL` from `configure-pages`) → GitHub Pages at custom domain `https://blog.mcp32.com/` (CNAME `blog` → `pinn32.github.io`, DNS only; `baseURL` in `hugo.toml`). Pages source must be "GitHub Actions". HTTPS certificate was still being issued on 2026-12-03. Missing: root `404.html` copy. |
 | Writing | Markdown, written in Obsidian; one folder per post: `content/<lang>/<section>/YYYY-MM-DD-slug/index.md` |
 | Styles / JS | One hand-written `assets/css/site.css` and `assets/js/site.js`, no framework, no build step besides Hugo (minify + fingerprint) |
 | Fonts | Google Fonts: Source Serif 4 + Noto Serif SC. Mono is the system stack. |
@@ -148,7 +148,7 @@ Known loose ends:
 2. Check parity page by page for the 22 frozen pages (§5): images, captions and numbering, tables, footnotes, outline, reading time, tags, descriptions. An automated parity check (counts of figures/tables/footnotes/headings per page, old vs new) was planned.
 3. Decide where Tools and Media go (§7), then migrate them.
 4. Change log page (the Quarto site syncs it from Notion with `scripts/sync-changelog.py`; see that repo's CLAUDE.md §8).
-5. GitHub Actions workflow: build with a pinned Hugo version, copy the root 404, deploy to Pages. Decide the repo (§7).
+5. Deploy workflow exists (§2); still to add: copy `public/en/404.html` to the site root, confirm HTTPS on `blog.mcp32.com`.
 6. RSS per language, Open Graph tags, favicon, sitemap check.
 7. Move hot-linked covers; remove leftover inline styles.
 
@@ -157,7 +157,7 @@ Known loose ends:
 - **Tools (5 pages) and Media:** the nav only has four items. Options offered: fold Tools into Projects (recommended), link both from the footer, or don't migrate.
 - **Body font:** A Source Serif 4 (current), B Literata, C EB Garamond, D Newsreader. Chinese stays Noto Serif SC.
 - **Comments:** keep Giscus (needs repo-id and category-id) or drop.
-- **Repo:** reuse `Pinn32/pinn32.github.io` (replace the Quarto source) or a new repo for this folder.
+- **Repo (decided 2026-12-03):** new repo `Pinn32/personal-web`, served at `blog.mcp32.com`. Open: whether it later replaces `pinn32.github.io`.
 - Whether tutorials stay a separate section.
 
 ## 8. Checking your work
