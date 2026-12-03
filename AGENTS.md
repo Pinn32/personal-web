@@ -23,7 +23,7 @@ Last updated: 2026-12-03.
 | Part | Choice |
 | --- | --- |
 | Generator | **Hugo** (built and tested with 0.170.0, the new template layout: `layouts/home.html`, `section.html`, `page.html`, `_partials/`, `_markup/`) |
-| Deploy | **GitHub Actions** (`.github/workflows/deploy.yml`, Hugo 0.170 extended, `--baseURL` from `configure-pages`) → GitHub Pages at custom domain `https://blog.mcp32.com/` (CNAME `blog` → `pinn32.github.io`, DNS only; `baseURL` in `hugo.toml`). Pages source must be "GitHub Actions". HTTPS certificate was still being issued on 2026-12-03. Missing: root `404.html` copy. |
+| Deploy | **GitHub Actions** (`.github/workflows/deploy.yml`, Hugo 0.170 extended, `--baseURL` from `configure-pages`) → GitHub Pages at custom domain `https://blog.mcp32.com/` (CNAME `blog` → `pinn32.github.io`, DNS only; `baseURL` in `hugo.toml`). Pages source must be "GitHub Actions". HTTPS enforced (http → https 301); the workflow copies `public/en/404.html` to the site root. |
 | Writing | Markdown, written in Obsidian; one folder per post: `content/<lang>/<section>/YYYY-MM-DD-slug/index.md` |
 | Styles / JS | One hand-written `assets/css/site.css` and `assets/js/site.js`, no framework, no build step besides Hugo (minify + fingerprint) |
 | Fonts | Google Fonts: Source Serif 4 + Noto Serif SC. Mono is the system stack. |
@@ -95,7 +95,7 @@ Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1.
 Reference mock-up (the source of truth for the look): https://claude.ai/artifact/Q5VNncPXhXUw2J8YHCN2DS (version 41).
 Plan doc: https://claude.ai/artifact/UeaDn7zyuMfKty9JWuNFbH
 
-**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones), one centred column on every page: 68ch in English, 36 characters per line (`calc(36 * 1.02em)`, about 661px) in Chinese. Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
+**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones); English article text 20px / 1.6 (18px on phones), about 71 characters per line (Pinn chose this 2026-12-03 so both languages share one width). One centred column on every page, the same width in both languages: `calc(36 * 1.02em)`, about 661px (36 Chinese characters per line). Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
 
 **Colour.** Ink-paper neutrals and one bright sage accent, text clearly distinct from accent.
 Light: text `#101113` on `#f8f8f6`, muted `#4b4e55`, rule `#d6d6d1`, accent `#0b7f5a`.
@@ -139,7 +139,7 @@ Caveats: pyvis iframes (`sankey-and-network`) load vis-network from a CDN and th
 Known loose ends:
 - 6 imported posts start with an inline `<style>` block copied from Quarto (e.g. `figcaption{text-align:center}`); they can be removed once checked.
 - Project covers still load from `https://pinn32.github.io/src/img/...`; they break when the old site is replaced. Move them (R2 or the img repo) first.
-- No `public/404.html` at the root (GitHub Pages needs it; copy `public/en/404.html` in the deploy step).
+- Root 404: copied from `public/en/404.html` in the deploy workflow.
 - Giscus: the Quarto config has only `repo: Pinn32/pinn32.github.io` (no repo-id / category-id), so comments are left out rather than shown as a dead button.
 
 ## 6. What's left (rough order)
@@ -148,7 +148,7 @@ Known loose ends:
 2. Check parity page by page for the 22 frozen pages (§5): images, captions and numbering, tables, footnotes, outline, reading time, tags, descriptions. An automated parity check (counts of figures/tables/footnotes/headings per page, old vs new) was planned.
 3. Decide where Tools and Media go (§7), then migrate them.
 4. Change log page (the Quarto site syncs it from Notion with `scripts/sync-changelog.py`; see that repo's CLAUDE.md §8).
-5. Deploy workflow exists (§2); still to add: copy `public/en/404.html` to the site root, confirm HTTPS on `blog.mcp32.com`.
+5. Deploy: done (root 404 and HTTPS enforced, 2026-12-03).
 6. RSS per language, Open Graph tags, favicon, sitemap check.
 7. Move hot-linked covers; remove leftover inline styles.
 

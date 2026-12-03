@@ -83,8 +83,7 @@ article strong{font-weight:700}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.wrap{max-width:68ch;margin:0 auto}
-html[lang="zh"] .wrap{max-width:calc(36 * 1.02em)}
+.wrap{max-width:calc(36 * 1.02em);margin:0 auto}
 .wrap>header{font-family:var(--mono);font-size:15px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px 20px;padding-bottom:14px;border-bottom:1px solid var(--fg)}
 .wrap>header nav{grid-column:1 / -1;grid-row:2}
 .wrap>header .tools{grid-column:2;grid-row:1;align-self:center}
@@ -148,6 +147,7 @@ h3{font-size:1.4rem;line-height:1.4;margin:1.7em 0 .4em}
 .nfact a:hover,.nfact button:hover{text-decoration-thickness:2px}
 .lede{color:var(--muted);font-size:1.08rem;font-style:italic;margin:.6em 0 0}
 :lang(zh) .lede,.lede:lang(zh){font-style:normal}
+article[lang="en"]{font-size:20px;line-height:1.6}
 article[lang="zh"]{line-height:1.9;letter-spacing:.02em;text-align:left;text-justify:inter-character;overflow-wrap:break-word}
 article[lang="zh"] h1,article[lang="zh"] h2,article[lang="zh"] h3,article[lang="zh"] h4,article[lang="zh"] figcaption,article[lang="zh"] caption,article[lang="zh"] .refs{letter-spacing:.04em;text-align:left}
 .filterbar{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;align-items:baseline}
@@ -264,6 +264,7 @@ article p,article li,article td{text-align:left}
 
 @media (max-width:520px){
   body{font-size:17px}
+  article[lang="en"]{font-size:18px}
   h1{font-size:1.9rem}
   h2{font-size:1.5rem}
   h3{font-size:1.25rem}
