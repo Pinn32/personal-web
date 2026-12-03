@@ -72,7 +72,7 @@ Double-pinyin input maps the initial and final sounds of each Chinese character'
 
 Below is the keyboard layout for the **Ziranma (Natural Code) double-pinyin scheme**. Several other double-pinyin schemes are also available.
 
-<figure id="fig-doublepinyin-keys" style="max-width:40rem"><img src="https://shuangpin.xyz/chart/ziranma/))](https://cdn.mcp32.com/img/2026/09/1790029255.png" alt="Ziranma (Natural Code) double-pinyin layout ([source" loading="lazy"><figcaption>Figure 9: Ziranma (Natural Code) double-pinyin layout ([source</figcaption></figure>
+<figure id="fig-doublepinyin-keys" style="max-width:40rem"><img src="https://cdn.mcp32.com/img/2026/09/1790029255.png" alt="Ziranma (Natural Code) double-pinyin layout" loading="lazy"><figcaption>Figure 9: Ziranma (Natural Code) double-pinyin layout (<a href="https://shuangpin.xyz/chart/ziranma/">source</a>)</figcaption></figure>
 
 ## Use Software Shortcuts {#use-software-shortcuts}
 

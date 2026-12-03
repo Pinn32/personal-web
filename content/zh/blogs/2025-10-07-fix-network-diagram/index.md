@@ -131,9 +131,6 @@ srcdoc='
             <script src="lib/bindings/utils.js"></script>
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
             <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<center>
-<h1></h1>
-</center>
 <!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
 <script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
         <link
@@ -147,15 +144,13 @@ srcdoc='
           integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
           crossorigin="anonymous"
         ></script>
-        <center>
-          <h1></h1>
-        </center>
         <style type="text/css">
+             html, body { margin: 0; height: 100%; overflow: hidden; } .card { border: 0; } #mynetwork { padding: 0; }
              #mynetwork {
                  width: 100%;
-                 height: 600px;
+                 height: 100vh;
                  background-color: #ffffff;
-                 border: 1px solid lightgray;
+                 border: 0;
                  position: relative;
                  float: left;
              }
@@ -229,5 +224,6 @@ srcdoc='
               }
               drawGraph();
         </script>
+        <script>function refit(){network.fit()} addEventListener("load",refit); addEventListener("resize",refit);</script>
     </body>
 </html> '></iframe> </div>

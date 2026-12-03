@@ -71,7 +71,7 @@ MacBook 的触控板紧邻键盘。打字过程中需要短暂移动光标时，
 
 以下是 **自然码双拼方案** 的键位分布。除自然码之外，还有多种双拼方案可以选择。
 
-<figure id="fig-doublepinyin-keys" style="max-width:40rem"><img src="https://shuangpin.xyz/chart/ziranma/))](https://cdn.mcp32.com/img/2026/09/1790022851.png" alt="自然码双拼键位 ([图源" loading="lazy"><figcaption>图 9：自然码双拼键位 ([图源</figcaption></figure>
+<figure id="fig-doublepinyin-keys" style="max-width:40rem"><img src="https://cdn.mcp32.com/img/2026/09/1790022851.png" alt="自然码双拼键位" loading="lazy"><figcaption>图 9：自然码双拼键位（<a href="https://shuangpin.xyz/chart/ziranma/">图源</a>）</figcaption></figure>
 
 ## 用软件快捷方式 {#用软件快捷方式}
 

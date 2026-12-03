@@ -46,6 +46,25 @@
   document.getElementById("lbclose").addEventListener("click", function () { lb.close() });
   lb.addEventListener("click", function (e) { if (e.target === lb) lb.close() });
 
+  /* navbar: hides while scrolling down, comes back on scroll up; stays hidden briefly after an in-page jump so it never covers the target */
+  var hd = document.querySelector(".wrap>header");
+  if (hd) {
+    var lastY = window.scrollY, pinUntil = location.hash ? Date.now() + 800 : 0;
+    var onScroll = function () {
+      var y = window.scrollY, d = y - lastY;
+      hd.classList.toggle("stuck", y > 0);
+      if (y <= hd.offsetHeight) hd.classList.remove("hide");
+      else if (d > 4 || Date.now() < pinUntil) hd.classList.add("hide");
+      else if (d < -4) hd.classList.remove("hide");
+      if (Math.abs(d) > 4 || y <= 0) lastY = y;
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute("href").length > 1) { pinUntil = Date.now() + 800; hd.classList.add("hide") }
+    });
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
   /* collapsibles open and close smoothly */
   document.querySelectorAll("details").forEach(function (d) {
     var s = d.querySelector("summary"); if (!s) return;

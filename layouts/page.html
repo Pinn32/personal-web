@@ -23,7 +23,6 @@
       {{ with .Params.tags }}<div class="posttags">{{ partial "tags.html" $ }}</div>{{ end }}
       {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     </header>
-    {{ if .Params.cover }}<figure class="cover"><img src="{{ partial "coverurl.html" . }}" alt="" loading="lazy"></figure>{{ end }}
     {{ with $outline }}<details class="toc"><summary>{{ T "contents" }}</summary>{{ . }}</details>{{ end }}
     {{ $content }}
   </article>

@@ -26,7 +26,7 @@ Last updated: 2026-12-03.
 | Deploy | **GitHub Actions** (`.github/workflows/deploy.yml`, Hugo 0.170 extended, `--baseURL` from `configure-pages`) → GitHub Pages at custom domain `https://blog.mcp32.com/` (CNAME `blog` → `pinn32.github.io`, DNS only; `baseURL` in `hugo.toml`). Pages source must be "GitHub Actions". HTTPS enforced (http → https 301); the workflow copies `public/en/404.html` to the site root. |
 | Writing | Markdown, written in Obsidian; one folder per post: `content/<lang>/<section>/YYYY-MM-DD-slug/index.md` |
 | Styles / JS | One hand-written `assets/css/site.css` and `assets/js/site.js`, no framework, no build step besides Hugo (minify + fingerprint) |
-| Fonts | Google Fonts: Source Serif 4 + Noto Serif SC. Mono is the system stack. |
+| Fonts | Source Serif 4 self-hosted in `static/fonts/` (latin, latin-ext, greek; roman variable 300–700 + italic 400; OFL.txt beside them), `font-display: optional`, latin roman + italic preloaded in `baseof.html`: no swap flash between pages. Noto Serif SC still from Google Fonts with `display=block` (its ~100 unicode-range subsets are too many to self-host by hand). Mono is the system stack. |
 | Media | Images are remote: `raw.githubusercontent.com/Pinn32/img/...` and the Cloudflare R2 CDN `https://cdn.mcp32.com/...`. Don't put large media in the repo. |
 
 Commands:
@@ -52,7 +52,7 @@ layouts/
   baseof.html             shell: header, footer, search + lightbox dialogs, early theme script
   home.html               name, lede, "Latest posts" (5), "Recent projects" (3)
   section.html            list page: count, sort/tag control row, cards grouped by year
-  page.html               post page: back link, posthead, cover, outline, article, prev/next
+  page.html               post page: back link, posthead, outline, article, prev/next (no cover, Pinn 2026-12-03)
   404.html                code, title, one line, two actions
   home.json               search index (blogs, projects, tutorials) fetched on first search
   _partials/header.html   >_ pinn.xu, 4-item nav, search / language / theme buttons
@@ -78,7 +78,7 @@ title: ...
 date: 2026-11-16
 description: one line; shown on the post page and searched, never in lists
 tags: [Tips, Web]
-cover: https://...        # optional; list thumbnail + post cover
+cover: https://...        # optional; list thumbnail only (not shown on the post page)
 aliases: [/blogs/old-slug/]   # language-relative; Hugo adds /en/ or /zh/
 numbered: false           # optional; turns off section numbers (about page)
 libs: [plotly-py]         # set by the importer; loads self-hosted chart libs (plotly-py, plotly-r)
@@ -87,6 +87,7 @@ toc_expand: 1            # 1 = subsections open only for the section being read,
 ```
 
 Headings: `##` and `###` are numbered and listed in the outline; `{.unnumbered}` skips one.
+`####` is an unnumbered heading: upright bold, 1.15em of the body (Pinn 2026-12-03, was italic 600 and smaller than English body). Inline code is .8em mono (its x-height then sits just under the serif body).
 Code block title: ```` ```ini {title="desktop.ini"} ````.
 Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1.
 
@@ -95,7 +96,7 @@ Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1.
 Reference mock-up (the source of truth for the look): https://claude.ai/artifact/Q5VNncPXhXUw2J8YHCN2DS (version 41).
 Plan doc: https://claude.ai/artifact/UeaDn7zyuMfKty9JWuNFbH
 
-**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones); English article text 20px / 1.6 (18px on phones), about 71 characters per line (Pinn chose this 2026-12-03 so both languages share one width). One centred column on every page, the same width in both languages: `calc(36 * 1.02em)`, about 661px (36 Chinese characters per line). Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
+**Type.** Serif for titles and body in both languages (reading taste). Mono for navigation, labels, dates, tags and meta. Body 18px / 1.72 (17px on phones); English article text 20px / 1.6, weight 360 (18px on phones; Google Fonts loads the Source Serif 4 roman as a 300..700 variable range so 360 renders; chosen so English stems are closer to the thin strokes of Noto Serif SC), about 71 characters per line (Pinn chose this 2026-12-03 so both languages share one width). One centred column on every page, the same width in both languages: `calc(36 * 1.02em)`, about 661px (36 Chinese characters per line). Chinese articles: line-height 1.9, slight letter-spacing, justified; ledes not italic. Body font is Source Serif 4 for now; Literata, EB Garamond and Newsreader were offered and are still open.
 
 **Colour.** Ink-paper neutrals and one bright sage accent, text clearly distinct from accent.
 Light: text `#101113` on `#f8f8f6`, muted `#4b4e55`, rule `#d6d6d1`, accent `#0b7f5a`.
@@ -175,4 +176,4 @@ Known loose ends:
 - The search index URL is derived from the site link in the header (`<lang>/index.json`); keep that link pointing at the language home.
 - In a cloud container, the proxy blocks some hosts (blog.qiaomu.ai, emrah.ca, blog.scaglio.id, tw93.fun, cdn.mcp32.com), so R2 images look broken in screenshots there; they load on Pinn's machine.
 
-**Outline rail (2026-12-03, from the demo).** From 1160px the post outline is a fixed Notion-style rail on the right: short bars at rest, full titles on hover (panel 224px, opens leftwards, never over the column), accent bar for the current section. Below 1160px it is the folded "contents" block. Do not put a transform on `main` (it would become the containing block of the fixed rail; the page fade is opacity only). Header: one row from 700px (site name, nav, tools), top padding 34px. Headings are larger: h1 2.35rem, h2 1.75rem, h3 1.4rem, h4 1.15rem.
+**Outline rail (2026-12-03, from the demo).** From 1160px the post outline is a fixed Notion-style rail on the right: short bars at rest, full titles on hover (panel 224px, opens leftwards, never over the column), accent bar for the current section. Below 1160px it is the folded "contents" block. Do not put a transform on `main` (it would become the containing block of the fixed rail; the page fade is opacity only). Header: one row from 700px (site name, nav, tools), top padding 34px. It is a sticky navbar (Pinn 2026-12-03): `.stuck` once scrolled (top padding 14px, 12px on phones; a matching margin-bottom keeps the flow height so content never jumps), `.hide` slides it up while scrolling down, any scroll up brings it back, and it stays hidden for 0.8s after an in-page link jump so it never covers the target heading (site.js). Headings (2026-12-03, larger again): h1 2.6rem, h2 2.05rem, h3 1.6rem, h4 1.15em of the body; phones h1 2.1rem, h2 1.7rem, h3 1.4rem. Folded code (`details.fold`): language and copy sit on the right of the summary row (bar positioned absolutely), so there is one header row; plain code blocks keep their own bar. Output label (`pre.out::before`) is accent, bold.
