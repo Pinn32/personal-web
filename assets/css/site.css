@@ -98,12 +98,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (min-width:700px){.wrap>header{padding-top:34px;padding-bottom:12px;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 28px}.wrap>header nav{grid-column:2;grid-row:1;flex-wrap:nowrap}.wrap>header .tools{grid-column:3}}
 /* navbar: sticks to the top; site.js adds .stuck once scrolled (tighter top padding, margin keeps the flow height so nothing jumps)
    and .hide while scrolling down; any scroll up brings it back */
-.wrap>header{position:sticky;top:0;z-index:20;background:var(--bg);transition:background-color var(--t),border-color var(--t),transform .25s ease,padding .2s ease,margin .2s ease}
+.wrap>header{position:sticky;top:0;z-index:20;background:var(--bg);transition:background-color .25s ease,border-color .25s ease,transform .25s ease,padding .2s ease,margin .2s ease}
 .wrap>header.stuck{padding-top:12px;margin-bottom:10px}
 @media (min-width:700px){.wrap>header.stuck{padding-top:14px;margin-bottom:20px}}
 .wrap>header.hide:not(:focus-within){transform:translateY(-100%)}
-/* once stuck, the hard rule gives way to a short fade from the navbar background into the text scrolling under it */
-.wrap>header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 82%,transparent) 25%,color-mix(in srgb,var(--bg) 50%,transparent) 50%,color-mix(in srgb,var(--bg) 18%,transparent) 75%,transparent);opacity:0;pointer-events:none;transition:opacity .2s ease}
+/* once stuck, the hard rule gives way to a short fade from the navbar background into the text scrolling under it;
+   a masked solid colour (not a gradient image) so it cross-fades with the page on theme change, same .25s as body */
+.wrap>header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:var(--bg);-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.82) 25%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.18) 75%,transparent);mask-image:linear-gradient(#000,rgba(0,0,0,.82) 25%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.18) 75%,transparent);opacity:0;pointer-events:none;transition:opacity .2s ease,background-color .25s ease}
 .wrap>header.stuck{border-bottom-color:transparent}
 .wrap>header.stuck::after{opacity:1}
 header .site .mk{color:var(--accent);margin-right:.35em}
