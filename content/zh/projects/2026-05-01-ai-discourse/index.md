@@ -108,7 +108,7 @@ cat("原始变量数:", length(data0), "\n")
 
 ### 观测值 {#观测值}
 
-为便于分析，本研究通过保留英语原创推文（排除转推）来缩减样本规模，并按发帖年份进行分层抽样，样本量为3,000条，以在保证足够分析样本的前提下兼顾计算效率（筛选过程详见[附录](#appendix)）。
+为便于分析，本研究通过保留英语原创推文（排除转推）来缩减样本规模，并按发帖年份进行分层抽样，样本量为3,000条，以在保证足够分析样本的前提下兼顾计算效率（筛选过程详见[附录](#附录)）。
 
 <details class="fold"><summary>代码</summary>
 
@@ -411,7 +411,7 @@ knitr::kable(
 
 ### 日期变量 {#日期变量}
 
-本研究涉及的日期变量为`date_utc`，由原始变量`created_at`衍生并标准化为UTC（转换过程详见[附录](#appendix)）。该变量的时间范围从2017年1月27日至2021年7月19日，共跨越5年（1,634天）。
+本研究涉及的日期变量为`date_utc`，由原始变量`created_at`衍生并标准化为UTC（转换过程详见[附录](#附录)）。该变量的时间范围从2017年1月27日至2021年7月19日，共跨越5年（1,634天）。
 
 本研究的时间分析单元为每天。[图 1](#fig-daily-dist) 展示了推文的日分布情况，x轴显示数据集的时间范围（2017年1月27日至2021年7月19日），y轴表示每日观测到的推文数量。总体而言，数据集早期年份的推文量相对较低且较为稳定，每日通常波动在0至20条之间；在2020至2021年前后出现了明显的活跃度上升，出现了若干显著峰值，其中有一天的推文量接近100条，表明观测期末段公众对AI相关话语的关注度显著提升。
 
@@ -504,7 +504,7 @@ head(unique(data$text))
 
 `hashtags`是另一个文本变量，包含每条推文中以`#`符号开头的小写话题标签列表（原始推文中的所有话题标签均已转为小写），无缺失值（NA）。具体而言，该变量包含2,059个非空值（即2,059条观测包含一个或多个话题标签），其中有1,539个非空唯一值（不含`"[]"`）。例如，`"['ai', 'ml', 'dl']"`和`"['artificialintelligence', 'ai']"`是其中的两个值。
 
-此外，由于每条推文可包含多个话题标签，各值被拆分为单个话题标签以获取更细粒度的洞察（拆分过程详见[附录](#appendix)）。统计发现，共有2,382个非空唯一单个话题标签，例如`"ai"`和`"ml"`是其中的两个。
+此外，由于每条推文可包含多个话题标签，各值被拆分为单个话题标签以获取更细粒度的洞察（拆分过程详见[附录](#附录)）。统计发现，共有2,382个非空唯一单个话题标签，例如`"ai"`和`"ml"`是其中的两个。
 
 <details class="fold"><summary>代码</summary>
 
@@ -838,7 +838,7 @@ lda_beta |>
 
 </details>
 
-<figure id="fig-lda-words" style="max-width:768px"><img src="./index_files/figure-html/fig-lda-words-1.png" alt="各LDA主题前10高频词（K = 5）&lt;br&gt; 注. 条形代表各主题内的词汇概率（beta值）。主题按其主导语义簇命名。" loading="lazy"><figcaption>图 2：各LDA主题前10高频词（K = 5）&lt;br&gt; <em>注.</em> 条形代表各主题内的词汇概率（beta值）。主题按其主导语义簇命名。</figcaption></figure>
+<figure id="fig-lda-words" style="max-width:768px"><img src="./index_files/figure-html/fig-lda-words-1.png" alt="各LDA主题前10高频词（K = 5） 注. 条形代表各主题内的词汇概率（beta值）。主题按其主导语义簇命名。" loading="lazy"><figcaption>图 2：各LDA主题前10高频词（K = 5）<br> <em>注.</em> 条形代表各主题内的词汇概率（beta值）。主题按其主导语义簇命名。</figcaption></figure>
 
 [表 4](#tbl-topic-dist) 展示了3,000条抽样推文中主导主题（即每条推文中成员概率最高的主题）的分布情况。主题1（机器人技术与自动化）最为普遍，占推文总数的28.4%，其次为主题2（技术与市场，23.3%）、主题3（数据科学与安全，19.0%）、主题4（商业与创新，15.3%）和主题5（AI生态流行词，14.0%）。分布呈中度不均衡，主题1和主题2合计覆盖超过半数推文。
 
@@ -933,7 +933,7 @@ ggplot(topics_by_year, aes(x = year, y = mean_gamma, color = factor(topic))) +
 
 </details>
 
-<figure id="fig-topic-over-time" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-over-time-1.png" alt="主题流行度随时间变化（2017—2021年）&lt;br&gt; 注. 折线代表各年所有推文的平均 gamma 值（主题成员概率）。五个主题在整个研究期间均接近0.20，表明主题结构稳定。" loading="lazy"><figcaption>图 3：主题流行度随时间变化（2017—2021年）&lt;br&gt; <em>注.</em> 折线代表各年所有推文的平均 gamma 值（主题成员概率）。五个主题在整个研究期间均接近0.20，表明主题结构稳定。</figcaption></figure>
+<figure id="fig-topic-over-time" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-over-time-1.png" alt="主题流行度随时间变化（2017—2021年） 注. 折线代表各年所有推文的平均 gamma 值（主题成员概率）。五个主题在整个研究期间均接近0.20，表明主题结构稳定。" loading="lazy"><figcaption>图 3：主题流行度随时间变化（2017—2021年）<br> <em>注.</em> 折线代表各年所有推文的平均 gamma 值（主题成员概率）。五个主题在整个研究期间均接近0.20，表明主题结构稳定。</figcaption></figure>
 
 ### 话题标签与现金标签分析 {#话题标签与现金标签分析}
 
@@ -1036,7 +1036,7 @@ top_hashtags |>
 
 </details>
 
-<figure id="fig-top-hashtags" style="max-width:768px"><img src="./index_files/figure-html/fig-top-hashtags-1.png" alt="AI相关推文中前15个话题标签&lt;br&gt; 注. 条形代表2017—2021年样本中的总体频次。广义AI标签（#artificialintelligence、#ai）占主导，其后为应用技术子领域词汇。" loading="lazy"><figcaption>图 4：AI相关推文中前15个话题标签&lt;br&gt; <em>注.</em> 条形代表2017—2021年样本中的总体频次。广义AI标签（#artificialintelligence、#ai）占主导，其后为应用技术子领域词汇。</figcaption></figure>
+<figure id="fig-top-hashtags" style="max-width:768px"><img src="./index_files/figure-html/fig-top-hashtags-1.png" alt="AI相关推文中前15个话题标签 注. 条形代表2017—2021年样本中的总体频次。广义AI标签（#artificialintelligence、#ai）占主导，其后为应用技术子领域词汇。" loading="lazy"><figcaption>图 4：AI相关推文中前15个话题标签<br> <em>注.</em> 条形代表2017—2021年样本中的总体频次。广义AI标签（#artificialintelligence、#ai）占主导，其后为应用技术子领域词汇。</figcaption></figure>
 
 [表 7](#tbl-hashtag-by-year) 呈现了各年排名前五的话题标签。#artificialintelligence 和 #ai 在2017至2021年每一年均排名前两位。然而，第三至第五名随时间推移发生了变化：2017年和2018年，#bigdata 和 #iot 较为突出，而到2020年和2021年，#datascience 和 #deeplearning 取而代之。#machinelearning 的使用量稳步增长，从2017年的47次增至2021年的127次。[图 5](#fig-hashtag-trends) 展示了使用最广泛的8个话题标签的份额趋势，直观地印证了广义AI标签的持续主导地位，以及应用技术子领域标签日益上升的突出性。
 
@@ -1127,7 +1127,7 @@ ggplot(hashtag_trends, aes(x = year, y = pct_year, color = hashtag)) +
 
 </details>
 
-<figure id="fig-hashtag-trends" style="max-width:768px"><img src="./index_files/figure-html/fig-hashtag-trends-1.png" alt="各年前8话题标签份额趋势&lt;br&gt; 注. 折线代表每年八个最常用话题标签中各标签的份额。广义AI标签持续占主导，技术子领域词汇逐渐增加。" loading="lazy"><figcaption>图 5：各年前8话题标签份额趋势&lt;br&gt; <em>注.</em> 折线代表每年八个最常用话题标签中各标签的份额。广义AI标签持续占主导，技术子领域词汇逐渐增加。</figcaption></figure>
+<figure id="fig-hashtag-trends" style="max-width:768px"><img src="./index_files/figure-html/fig-hashtag-trends-1.png" alt="各年前8话题标签份额趋势 注. 折线代表每年八个最常用话题标签中各标签的份额。广义AI标签持续占主导，技术子领域词汇逐渐增加。" loading="lazy"><figcaption>图 5：各年前8话题标签份额趋势<br> <em>注.</em> 折线代表每年八个最常用话题标签中各标签的份额。广义AI标签持续占主导，技术子领域词汇逐渐增加。</figcaption></figure>
 
 [表 8](#tbl-top-cashtags) 展示了使用频率最高的现金标签。排名前列的现金标签依次为 $btc（4次）、$btcusd（3次）和 $v（3次），其余几乎均仅出现一次。现金标签极低的频次表明，AI相关的市场与投资话语在本语料库中占据非常小的比例，现金标签更应被理解为加密货币或金融相关AI话题的偶发标记，而非一种主要的话语框架。
 
@@ -1334,7 +1334,7 @@ ggplot(coverage_df, aes(x = lexicon, y = coverage_pct, fill = lexicon)) +
 
 </details>
 
-<figure id="fig-lexicon-coverage" style="max-width:768px"><img src="./index_files/figure-html/fig-lexicon-coverage-1.png" alt="情感词典覆盖率比较&lt;br&gt; 注. 条形代表3,000条推文中各词典获得情感评分的比例。NRC覆盖范围最广；AFINN覆盖比例较小，但提供连续强度评分。" loading="lazy"><figcaption>图 6：情感词典覆盖率比较&lt;br&gt; <em>注.</em> 条形代表3,000条推文中各词典获得情感评分的比例。NRC覆盖范围最广；AFINN覆盖比例较小，但提供连续强度评分。</figcaption></figure>
+<figure id="fig-lexicon-coverage" style="max-width:768px"><img src="./index_files/figure-html/fig-lexicon-coverage-1.png" alt="情感词典覆盖率比较 注. 条形代表3,000条推文中各词典获得情感评分的比例。NRC覆盖范围最广；AFINN覆盖比例较小，但提供连续强度评分。" loading="lazy"><figcaption>图 6：情感词典覆盖率比较<br> <em>注.</em> 条形代表3,000条推文中各词典获得情感评分的比例。NRC覆盖范围最广；AFINN覆盖比例较小，但提供连续强度评分。</figcaption></figure>
 
 <details class="fold"><summary>代码</summary>
 
@@ -1489,7 +1489,7 @@ ggplot(sentiment_by_year, aes(x = year, y = mean_sent)) +
 
 </details>
 
-<figure id="fig-sentiment-by-year" style="max-width:768px"><img src="./index_files/figure-html/fig-sentiment-by-year-1.png" alt="各年平均AFINN情感得分（2017—2021年）&lt;br&gt; 注. 点和折线表示各年均值；色带代表95%置信区间。水平虚线标记零分（中性）。情感得分从2017年至2021年持续上升。" loading="lazy"><figcaption>图 7：各年平均AFINN情感得分（2017—2021年）&lt;br&gt; <em>注.</em> 点和折线表示各年均值；色带代表95%置信区间。水平虚线标记零分（中性）。情感得分从2017年至2021年持续上升。</figcaption></figure>
+<figure id="fig-sentiment-by-year" style="max-width:768px"><img src="./index_files/figure-html/fig-sentiment-by-year-1.png" alt="各年平均AFINN情感得分（2017—2021年） 注. 点和折线表示各年均值；色带代表95%置信区间。水平虚线标记零分（中性）。情感得分从2017年至2021年持续上升。" loading="lazy"><figcaption>图 7：各年平均AFINN情感得分（2017—2021年）<br> <em>注.</em> 点和折线表示各年均值；色带代表95%置信区间。水平虚线标记零分（中性）。情感得分从2017年至2021年持续上升。</figcaption></figure>
 
 #### 主题与情感关系 {#主题与情感关系}
 
@@ -1559,7 +1559,7 @@ ggplot(
 
 </details>
 
-<figure id="fig-topic-sentiment" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-sentiment-1.png" alt="各主题加权平均AFINN情感得分&lt;br&gt; 注. 条形代表以 gamma（主题成员概率）为权重的各主题平均情感得分。虚线标记中性情感。各主题之间的差异极小且统计上不显著。" loading="lazy"><figcaption>图 8：各主题加权平均AFINN情感得分&lt;br&gt; <em>注.</em> 条形代表以 gamma（主题成员概率）为权重的各主题平均情感得分。虚线标记中性情感。各主题之间的差异极小且统计上不显著。</figcaption></figure>
+<figure id="fig-topic-sentiment" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-sentiment-1.png" alt="各主题加权平均AFINN情感得分 注. 条形代表以 gamma（主题成员概率）为权重的各主题平均情感得分。虚线标记中性情感。各主题之间的差异极小且统计上不显著。" loading="lazy"><figcaption>图 8：各主题加权平均AFINN情感得分<br> <em>注.</em> 条形代表以 gamma（主题成员概率）为权重的各主题平均情感得分。虚线标记中性情感。各主题之间的差异极小且统计上不显著。</figcaption></figure>
 
 <details class="fold"><summary>代码</summary>
 
@@ -1782,7 +1782,7 @@ ggplot(tag_coef_all, aes(x = estimate, y = term, color = outcome)) +
 
 </details>
 
-<figure id="fig-tag-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-tag-irr-1.png" alt="基于标签特征的推文互动预测（IRR图）&lt;br&gt; 注. 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。IRR &gt; 1表示与互动呈正相关。" loading="lazy"><figcaption>图 9：基于标签特征的推文互动预测（IRR图）&lt;br&gt; <em>注.</em> 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。IRR &gt; 1表示与互动呈正相关。</figcaption></figure>
+<figure id="fig-tag-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-tag-irr-1.png" alt="基于标签特征的推文互动预测（IRR图） 注. 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。IRR &gt; 1表示与互动呈正相关。" loading="lazy"><figcaption>图 9：基于标签特征的推文互动预测（IRR图）<br> <em>注.</em> 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。IRR &gt; 1表示与互动呈正相关。</figcaption></figure>
 
 #### 情感与主题作为预测因素 {#情感与主题作为预测因素}
 
@@ -2041,7 +2041,7 @@ ggplot(coef_all, aes(x = estimate, y = term, color = outcome)) +
 
 </details>
 
-<figure id="fig-topic-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-irr-1.png" alt="情感与主题对推文互动的预测（IRR图）&lt;br&gt; 注. 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。为清晰起见，年份固定效应已从图中排除。" loading="lazy"><figcaption>图 10：情感与主题对推文互动的预测（IRR图）&lt;br&gt; <em>注.</em> 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。为清晰起见，年份固定效应已从图中排除。</figcaption></figure>
+<figure id="fig-topic-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-irr-1.png" alt="情感与主题对推文互动的预测（IRR图） 注. 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。为清晰起见，年份固定效应已从图中排除。" loading="lazy"><figcaption>图 10：情感与主题对推文互动的预测（IRR图）<br> <em>注.</em> 点代表发生率比（IRR），水平线代表95%置信区间。IRR = 1处的垂直虚线表示无效应。为清晰起见，年份固定效应已从图中排除。</figcaption></figure>
 
 ## 讨论与结论 {#讨论与结论}
 
@@ -2120,11 +2120,11 @@ href="https://doi.org/10.48550/arXiv.2211.06318">https://doi.org/10.48550/arXiv.
 
 ## 附录 {#附录 .unnumbered}
 
-**筛选过程。** 原始数据集经过滤，保留英语原创推文（排除转推），将语料库缩减至较小子集。随后按发帖年份进行等比例分层随机抽样（每年N = 600 × 5年 = 3,000条），以在保证计算效率的同时确保时间平衡。具体代码详见[数据 > 观测值](#observations)节。
+**筛选过程。** 原始数据集经过滤，保留英语原创推文（排除转推），将语料库缩减至较小子集。随后按发帖年份进行等比例分层随机抽样（每年N = 600 × 5年 = 3,000条），以在保证计算效率的同时确保时间平衡。具体代码详见[数据 > 观测值](#观测值)节。
 
-**UTC转换过程。** 原始变量`created_at`以带有东部时区后缀的字符串形式存储。使用`ymd_hms()`函数并设置`tz = "America/New_York"`将其解析为日历时间对象，再通过`with_tz()`转换为UTC，最终强制转换为`Date`对象并存储为`date_utc`。具体代码详见[数据 > 变量](#variables)节。
+**UTC转换过程。** 原始变量`created_at`以带有东部时区后缀的字符串形式存储。使用`ymd_hms()`函数并设置`tz = "America/New_York"`将其解析为日历时间对象，再通过`with_tz()`转换为UTC，最终强制转换为`Date`对象并存储为`date_utc`。具体代码详见[数据 > 变量](#变量)节。
 
-**拆分过程。** 数据集中的话题标签和现金标签以Python风格的列表字符串形式存储（如`"['ai', 'ml']"`）。为获取单个词元，使用`str_remove_all()`去除方括号和引号字符，再使用`separate_rows()`将逗号分隔的字符串拆分为独立行。具体代码详见[数据 > 文本变量 > 话题标签](#hashtags)节。
+**拆分过程。** 数据集中的话题标签和现金标签以Python风格的列表字符串形式存储（如`"['ai', 'ml']"`）。为获取单个词元，使用`str_remove_all()`去除方括号和引号字符，再使用`separate_rows()`将逗号分隔的字符串拆分为独立行。具体代码详见[数据 > 文本变量 > 话题标签](#话题标签)节。
 
 ## 环境与版本 {#环境与版本 .unnumbered}
 

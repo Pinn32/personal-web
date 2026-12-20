@@ -89,7 +89,7 @@ toc_expand: 1            # 1 = subsections open only for the section being read,
 Headings: `##` and `###` are numbered and listed in the outline; `{.unnumbered}` skips one.
 `####` is an unnumbered heading: upright bold, 1.15em of the body (Pinn 2026-12-03, was italic 600 and smaller than English body). Inline code is .8em mono (its x-height then sits just under the serif body).
 Code block title: ```` ```ini {title="desktop.ini"} ````.
-Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1.
+Reading time = ceil(English words / 200 + Chinese characters / 300), minimum 1. Counted on `.Content` minus `<details class="fold">` (folded code is not counted; unfolded code is) minus script/style blocks (Pinn, 2026-12-17).
 
 ## 4. Design decisions (settled with Pinn, Nov 2026)
 
@@ -139,7 +139,6 @@ Caveats: pyvis iframes (`sankey-and-network`) load vis-network from a CDN and th
 
 Known loose ends:
 - 6 imported posts start with an inline `<style>` block copied from Quarto (e.g. `figcaption{text-align:center}`); they can be removed once checked.
-- Project covers still load from `https://pinn32.github.io/src/img/...`; they break when the old site is replaced. Move them (R2 or the img repo) first.
 - Root 404: copied from `public/en/404.html` in the deploy workflow.
 - Giscus: the Quarto config has only `repo: Pinn32/pinn32.github.io` (no repo-id / category-id), so comments are left out rather than shown as a dead button.
 
@@ -151,7 +150,7 @@ Known loose ends:
 4. Change log page (the Quarto site syncs it from Notion with `scripts/sync-changelog.py`; see that repo's CLAUDE.md §8).
 5. Deploy: done (root 404 and HTTPS enforced, 2026-12-03).
 6. RSS per language, Open Graph tags, favicon, sitemap check.
-7. Move hot-linked covers; remove leftover inline styles.
+7. Mirror the 10 hot-linked clauswilke.com images in `multivariate-plots`; remove leftover inline styles.
 
 ## 7. Open decisions (ask Pinn; don't decide alone)
 

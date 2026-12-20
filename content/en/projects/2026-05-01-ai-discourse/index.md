@@ -836,7 +836,7 @@ lda_beta |>
 
 </details>
 
-<figure id="fig-lda-words" style="max-width:768px"><img src="./index_files/figure-html/fig-lda-words-1.png" alt="Top 10 Words per LDA Topic (K = 5)&lt;br&gt; Note. Bars represent word probability (beta) within each topic. Topics are labeled by their dominant semantic cluster." loading="lazy"><figcaption>Figure 2: Top 10 Words per LDA Topic (K = 5)&lt;br&gt; <em>Note.</em> Bars represent word probability (beta) within each topic. Topics are labeled by their dominant semantic cluster.</figcaption></figure>
+<figure id="fig-lda-words" style="max-width:768px"><img src="./index_files/figure-html/fig-lda-words-1.png" alt="Top 10 Words per LDA Topic (K = 5) Note. Bars represent word probability (beta) within each topic. Topics are labeled by their dominant semantic cluster." loading="lazy"><figcaption>Figure 2: Top 10 Words per LDA Topic (K = 5)<br> <em>Note.</em> Bars represent word probability (beta) within each topic. Topics are labeled by their dominant semantic cluster.</figcaption></figure>
 
 [Table 4](#tbl-topic-dist) presents the distribution of dominant topics, which is the topic with the highest membership probability for each tweet, across the 3,000 sampled tweets. Topic 1 (robotics and automation) was the most prevalent, accounting for 28.4% of tweets, followed by Topic 2 (technology and markets, 23.3%), Topic 3 (data science and security, 19.0%), Topic 4 (business and innovation, 15.3%), and Topic 5 (AI ecosystem buzzwords, 14.0%). The distribution was moderately uneven, with Topics 1 and 2 together covering more than half of all tweets.
 
@@ -931,7 +931,7 @@ ggplot(topics_by_year, aes(x = year, y = mean_gamma, color = factor(topic))) +
 
 </details>
 
-<figure id="fig-topic-over-time" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-over-time-1.png" alt="Topic Prevalence Over Time (2017–2021)&lt;br&gt; Note. Lines represent mean gamma (topic membership probability) across all tweets in each year. All five topics remain close to 0.20 throughout the period, indicating thematic stability." loading="lazy"><figcaption>Figure 3: Topic Prevalence Over Time (2017–2021)&lt;br&gt; <em>Note.</em> Lines represent mean gamma (topic membership probability) across all tweets in each year. All five topics remain close to 0.20 throughout the period, indicating thematic stability.</figcaption></figure>
+<figure id="fig-topic-over-time" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-over-time-1.png" alt="Topic Prevalence Over Time (2017–2021) Note. Lines represent mean gamma (topic membership probability) across all tweets in each year. All five topics remain close to 0.20 throughout the period, indicating thematic stability." loading="lazy"><figcaption>Figure 3: Topic Prevalence Over Time (2017–2021)<br> <em>Note.</em> Lines represent mean gamma (topic membership probability) across all tweets in each year. All five topics remain close to 0.20 throughout the period, indicating thematic stability.</figcaption></figure>
 
 ### Hashtag and Cashtag Analysis {#hashtag-and-cashtag-analysis}
 
@@ -1034,7 +1034,7 @@ top_hashtags |>
 
 </details>
 
-<figure id="fig-top-hashtags" style="max-width:768px"><img src="./index_files/figure-html/fig-top-hashtags-1.png" alt="Top 15 Hashtags in AI-Related Tweets&lt;br&gt; Note. Bars show overall frequency across the 2017–2021 sample. Broad AI labels (#artificialintelligence, #ai) dominate, followed by applied technical subfield terms." loading="lazy"><figcaption>Figure 4: Top 15 Hashtags in AI-Related Tweets&lt;br&gt; <em>Note.</em> Bars show overall frequency across the 2017–2021 sample. Broad AI labels (#artificialintelligence, #ai) dominate, followed by applied technical subfield terms.</figcaption></figure>
+<figure id="fig-top-hashtags" style="max-width:768px"><img src="./index_files/figure-html/fig-top-hashtags-1.png" alt="Top 15 Hashtags in AI-Related Tweets Note. Bars show overall frequency across the 2017–2021 sample. Broad AI labels (#artificialintelligence, #ai) dominate, followed by applied technical subfield terms." loading="lazy"><figcaption>Figure 4: Top 15 Hashtags in AI-Related Tweets<br> <em>Note.</em> Bars show overall frequency across the 2017–2021 sample. Broad AI labels (#artificialintelligence, #ai) dominate, followed by applied technical subfield terms.</figcaption></figure>
 
 [Table 7](#tbl-hashtag-by-year) presents the top five hashtags by year. #artificialintelligence and #ai remained the top two in every year from 2017 to 2021. However, the third through fifth positions shifted over time: in 2017 and 2018, #bigdata and #iot appeared prominently, while by 2020 and 2021, #datascience and #deeplearning replaced them. The count of #machinelearning grew steadily, from 47 uses in 2017 to 127 in 2021. [Figure 5](#fig-hashtag-trends) shows the share trends for the eight most commonly used hashtags, visually confirming the persistence of general AI labels alongside the rising prominence of applied technical subfields.
 
@@ -1125,7 +1125,7 @@ ggplot(hashtag_trends, aes(x = year, y = pct_year, color = hashtag)) +
 
 </details>
 
-<figure id="fig-hashtag-trends" style="max-width:768px"><img src="./index_files/figure-html/fig-hashtag-trends-1.png" alt="Top Hashtag Shares by Year&lt;br&gt; Note. Lines show each hashtag&#x27;s share among the eight most common hashtags in each year. General AI labels maintain dominance while technical subfield terms gradually increase." loading="lazy"><figcaption>Figure 5: Top Hashtag Shares by Year&lt;br&gt; <em>Note.</em> Lines show each hashtag's share among the eight most common hashtags in each year. General AI labels maintain dominance while technical subfield terms gradually increase.</figcaption></figure>
+<figure id="fig-hashtag-trends" style="max-width:768px"><img src="./index_files/figure-html/fig-hashtag-trends-1.png" alt="Top Hashtag Shares by Year Note. Lines show each hashtag&#x27;s share among the eight most common hashtags in each year. General AI labels maintain dominance while technical subfield terms gradually increase." loading="lazy"><figcaption>Figure 5: Top Hashtag Shares by Year<br> <em>Note.</em> Lines show each hashtag's share among the eight most common hashtags in each year. General AI labels maintain dominance while technical subfield terms gradually increase.</figcaption></figure>
 
 [Table 8](#tbl-top-cashtags) presents the most frequently used cashtags. The top cashtags were $btc (4 uses), $btcusd (3 uses), and $v (3 uses), with nearly all others appearing only once. The very low frequency of cashtags indicates that market- and investment-oriented discourse about AI occupied a very small niche in this corpus, and cashtags are better understood as occasional markers of crypto- or finance-adjacent AI talk rather than a major framing device.
 
@@ -1332,7 +1332,7 @@ ggplot(coverage_df, aes(x = lexicon, y = coverage_pct, fill = lexicon)) +
 
 </details>
 
-<figure id="fig-lexicon-coverage" style="max-width:768px"><img src="./index_files/figure-html/fig-lexicon-coverage-1.png" alt="Sentiment Lexicon Coverage Comparison&lt;br&gt; Note. Bars represent the percentage of the 3,000 tweets that received a sentiment score from each lexicon. NRC achieves the widest coverage; AFINN covers a smaller share but provides continuous intensity scores." loading="lazy"><figcaption>Figure 6: Sentiment Lexicon Coverage Comparison&lt;br&gt; <em>Note.</em> Bars represent the percentage of the 3,000 tweets that received a sentiment score from each lexicon. NRC achieves the widest coverage; AFINN covers a smaller share but provides continuous intensity scores.</figcaption></figure>
+<figure id="fig-lexicon-coverage" style="max-width:768px"><img src="./index_files/figure-html/fig-lexicon-coverage-1.png" alt="Sentiment Lexicon Coverage Comparison Note. Bars represent the percentage of the 3,000 tweets that received a sentiment score from each lexicon. NRC achieves the widest coverage; AFINN covers a smaller share but provides continuous intensity scores." loading="lazy"><figcaption>Figure 6: Sentiment Lexicon Coverage Comparison<br> <em>Note.</em> Bars represent the percentage of the 3,000 tweets that received a sentiment score from each lexicon. NRC achieves the widest coverage; AFINN covers a smaller share but provides continuous intensity scores.</figcaption></figure>
 
 <details class="fold"><summary>Code</summary>
 
@@ -1460,7 +1460,7 @@ ggplot(sentiment_by_year, aes(x = year, y = mean_sent)) +
 
 </details>
 
-<figure id="fig-sentiment-by-year" style="max-width:768px"><img src="./index_files/figure-html/fig-sentiment-by-year-1.png" alt="Mean AFINN Sentiment by Year (2017–2021)&lt;br&gt; Note. Points and line show yearly means; the ribbon represents the 95% confidence interval. The dashed horizontal line marks a score of zero (neutral). Sentiment increased consistently from 2017 to 2021." loading="lazy"><figcaption>Figure 7: Mean AFINN Sentiment by Year (2017–2021)&lt;br&gt; <em>Note.</em> Points and line show yearly means; the ribbon represents the 95% confidence interval. The dashed horizontal line marks a score of zero (neutral). Sentiment increased consistently from 2017 to 2021.</figcaption></figure>
+<figure id="fig-sentiment-by-year" style="max-width:768px"><img src="./index_files/figure-html/fig-sentiment-by-year-1.png" alt="Mean AFINN Sentiment by Year (2017–2021) Note. Points and line show yearly means; the ribbon represents the 95% confidence interval. The dashed horizontal line marks a score of zero (neutral). Sentiment increased consistently from 2017 to 2021." loading="lazy"><figcaption>Figure 7: Mean AFINN Sentiment by Year (2017–2021)<br> <em>Note.</em> Points and line show yearly means; the ribbon represents the 95% confidence interval. The dashed horizontal line marks a score of zero (neutral). Sentiment increased consistently from 2017 to 2021.</figcaption></figure>
 
 #### Topic–Sentiment Relationship {#topic-sentiment-relationship}
 
@@ -1526,7 +1526,7 @@ ggplot(
 
 </details>
 
-<figure id="fig-topic-sentiment" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-sentiment-1.png" alt="Weighted Average AFINN Sentiment by Topic&lt;br&gt; Note. Bars represent the average sentiment score for each topic, weighted by gamma (topic membership probability). The dashed line marks neutral sentiment. Differences across topics are minimal and statistically non-significant." loading="lazy"><figcaption>Figure 8: Weighted Average AFINN Sentiment by Topic&lt;br&gt; <em>Note.</em> Bars represent the average sentiment score for each topic, weighted by gamma (topic membership probability). The dashed line marks neutral sentiment. Differences across topics are minimal and statistically non-significant.</figcaption></figure>
+<figure id="fig-topic-sentiment" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-sentiment-1.png" alt="Weighted Average AFINN Sentiment by Topic Note. Bars represent the average sentiment score for each topic, weighted by gamma (topic membership probability). The dashed line marks neutral sentiment. Differences across topics are minimal and statistically non-significant." loading="lazy"><figcaption>Figure 8: Weighted Average AFINN Sentiment by Topic<br> <em>Note.</em> Bars represent the average sentiment score for each topic, weighted by gamma (topic membership probability). The dashed line marks neutral sentiment. Differences across topics are minimal and statistically non-significant.</figcaption></figure>
 
 <details class="fold"><summary>Code</summary>
 
@@ -1738,7 +1738,7 @@ ggplot(tag_coef_all, aes(x = estimate, y = term, color = outcome)) +
 
 </details>
 
-<figure id="fig-tag-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-tag-irr-1.png" alt="Tag-Based Predictors of Tweet Engagement (IRR Plot)&lt;br&gt; Note. Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. IRR &gt; 1 indicates a positive association with engagement." loading="lazy"><figcaption>Figure 9: Tag-Based Predictors of Tweet Engagement (IRR Plot)&lt;br&gt; <em>Note.</em> Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. IRR &gt; 1 indicates a positive association with engagement.</figcaption></figure>
+<figure id="fig-tag-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-tag-irr-1.png" alt="Tag-Based Predictors of Tweet Engagement (IRR Plot) Note. Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. IRR &gt; 1 indicates a positive association with engagement." loading="lazy"><figcaption>Figure 9: Tag-Based Predictors of Tweet Engagement (IRR Plot)<br> <em>Note.</em> Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. IRR &gt; 1 indicates a positive association with engagement.</figcaption></figure>
 
 #### Sentiment and Topic as Predictors {#sentiment-and-topic-as-predictors}
 
@@ -1997,7 +1997,7 @@ ggplot(coef_all, aes(x = estimate, y = term, color = outcome)) +
 
 </details>
 
-<figure id="fig-topic-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-irr-1.png" alt="Sentiment and Topic Predictors of Tweet Engagement (IRR Plot)&lt;br&gt; Note. Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. Year fixed effects are excluded from the plot for clarity." loading="lazy"><figcaption>Figure 10: Sentiment and Topic Predictors of Tweet Engagement (IRR Plot)&lt;br&gt; <em>Note.</em> Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. Year fixed effects are excluded from the plot for clarity.</figcaption></figure>
+<figure id="fig-topic-irr" style="max-width:768px"><img src="./index_files/figure-html/fig-topic-irr-1.png" alt="Sentiment and Topic Predictors of Tweet Engagement (IRR Plot) Note. Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. Year fixed effects are excluded from the plot for clarity." loading="lazy"><figcaption>Figure 10: Sentiment and Topic Predictors of Tweet Engagement (IRR Plot)<br> <em>Note.</em> Points represent incident rate ratios (IRRs) and horizontal bars represent 95% confidence intervals. The dashed vertical line at IRR = 1 indicates no effect. Year fixed effects are excluded from the plot for clarity.</figcaption></figure>
 
 ## Discussion & Conclusion {#discussion-conclusion}
 
