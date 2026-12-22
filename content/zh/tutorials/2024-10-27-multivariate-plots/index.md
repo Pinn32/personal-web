@@ -127,9 +127,9 @@ plt.show()
 
 [图 5](#fig-ba-degrees-variable-y-lims) 中各子图纵坐标刻度范围各不相同，容易让人误判。将其改为 [图 6](#fig-ba-degrees-fixed-y-lims) 这样所有刻度范围都相同，可减少阅读困难。
 
-<figure id="fig-ba-degrees-variable-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-variable-y-lims"><img src="https://clauswilke.com/dataviz/multi-panel_figures_files/figure-html/BA-degrees-variable-y-lims-1.png" alt="反面案例: 刻度范围不同 (Wilke, 2019, p. 258)" loading="lazy"></a><figcaption>图 5：反面案例: 刻度范围不同 (Wilke, 2019, p. 258)</figcaption></figure>
+<figure id="fig-ba-degrees-variable-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-variable-y-lims"><img src="https://cdn.mcp32.com/img/2026/12/1797957200f6d119.png" alt="反面案例: 刻度范围不同 (Wilke, 2019, p. 258)" loading="lazy"></a><figcaption>图 5：反面案例: 刻度范围不同 (Wilke, 2019, p. 258)</figcaption></figure>
 
-<figure id="fig-ba-degrees-fixed-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-fixed-y-lims"><img src="https://clauswilke.com/dataviz/multi-panel_figures_files/figure-html/BA-degrees-fixed-y-lims-1.png" alt="改良版: 统一刻度范围 (Wilke, 2019, p. 259)" loading="lazy"></a><figcaption>图 6：改良版: 统一刻度范围 (Wilke, 2019, p. 259)</figcaption></figure>
+<figure id="fig-ba-degrees-fixed-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-fixed-y-lims"><img src="https://cdn.mcp32.com/img/2026/12/1797957200a25e01.png" alt="改良版: 统一刻度范围 (Wilke, 2019, p. 259)" loading="lazy"></a><figcaption>图 6：改良版: 统一刻度范围 (Wilke, 2019, p. 259)</figcaption></figure>
 
 ## 散点图 {#散点图}
 
@@ -302,7 +302,7 @@ plt.show()
 
 [Wilke (2019, p.17)](https://clauswilke.com/dataviz/coordinate-systems-axes.html#nonlinear-axes) 以 $(1, 3.16, 10, 31.6, 100)$ 为例画了四个数轴 ([图 17](#fig-linear-log-scales)) ，其中 $10^{0.5} = \sqrt{10} \approx 3.16$，$10^{1.5} \approx 31.6$。
 
-<figure id="fig-linear-log-scales" style="max-width:80%"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:linear-log-scales"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/linear-log-scales-1.png" alt="四个数轴 (Wilke, 2019, p.17)" loading="lazy"></a><figcaption>图 17：四个数轴 (Wilke, 2019, p.17)</figcaption></figure>
+<figure id="fig-linear-log-scales" style="max-width:80%"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:linear-log-scales"><img src="https://cdn.mcp32.com/img/2026/12/1797957201f139c4.png" alt="四个数轴 (Wilke, 2019, p.17)" loading="lazy"></a><figcaption>图 17：四个数轴 (Wilke, 2019, p.17)</figcaption></figure>
 
 如 [图 17](#fig-linear-log-scales)，四个数轴含义如下：
 
@@ -361,11 +361,11 @@ plt.show()
 
 由于对数尺度无 0 值 (以 1 即底数的 0 次方为原点) ，**对数尺度适合用于展示比例数据**。如 [Wilke (2019, pp.18-20)](https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log) 将德克萨斯州各县人口除以人口中位数作为纵轴，用对数尺度 ([图 20](#fig-texas-counties-pop-ratio-log)) 展示了各县人口在中位数附近的分布 (比值为 1 时说明该县人口恰好为中位数) 。
 
-<figure id="fig-texas-counties-pop-ratio-log"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/texas-counties-pop-ratio-log-1.png" alt="德克萨斯州各县人口分布 - 对数尺度" loading="lazy"></a><figcaption>图 20：德克萨斯州各县人口分布 - 对数尺度</figcaption></figure>
+<figure id="fig-texas-counties-pop-ratio-log"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log"><img src="https://cdn.mcp32.com/img/2026/12/179795720243ef97.png" alt="德克萨斯州各县人口分布 - 对数尺度" loading="lazy"></a><figcaption>图 20：德克萨斯州各县人口分布 - 对数尺度</figcaption></figure>
 
 如果改用线性尺度展示 [图 20](#fig-texas-counties-pop-ratio-log) 中的数据，则以 0 为原点，无法清晰展示数据在 1 两侧的分布 ([图 21](#fig-texas-counties-pop-ratio-lin)) 。
 
-<figure id="fig-texas-counties-pop-ratio-lin"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-lin"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/texas-counties-pop-ratio-lin-1.png" alt="德克萨斯州各县人口分布 - 线性尺度" loading="lazy"></a><figcaption>图 21：德克萨斯州各县人口分布 - 线性尺度</figcaption></figure>
+<figure id="fig-texas-counties-pop-ratio-lin"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-lin"><img src="https://cdn.mcp32.com/img/2026/12/1797957202a07f7b.png" alt="德克萨斯州各县人口分布 - 线性尺度" loading="lazy"></a><figcaption>图 21：德克萨斯州各县人口分布 - 线性尺度</figcaption></figure>
 
 ### 回归图 {#回归图}
 
@@ -442,21 +442,21 @@ plt.show()
 
 [图 27](#fig-tech-stocks-bad-legend) 中图例和线条颜色顺序不一致，会增加阅读困难，[Wilke (2019, p.248)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend) 提供了反面案例:  
 
-<figure id="fig-tech-stocks-bad-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-bad-legend-1.png" alt="反面案例：图例和线条颜色顺序不匹配" loading="lazy"></a><figcaption>图 27：反面案例：图例和线条颜色顺序不匹配</figcaption></figure>
+<figure id="fig-tech-stocks-bad-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend"><img src="https://cdn.mcp32.com/img/2026/12/17979572017f93fb.png" alt="反面案例：图例和线条颜色顺序不匹配" loading="lazy"></a><figcaption>图 27：反面案例：图例和线条颜色顺序不匹配</figcaption></figure>
 
 相反，[图 28](#fig-tech-stocks-good-legend) 中图例和线条颜色顺序相符，[Wilke (2019, p.249)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend) 提供了改良后的图表:  
 
-<figure id="fig-tech-stocks-good-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-legend-1.png" alt="改良版：图例和线条颜色顺序匹配 (且选色兼顾色觉缺陷读者) " loading="lazy"></a><figcaption>图 28：改良版：图例和线条颜色顺序匹配 (且选色兼顾色觉缺陷读者) </figcaption></figure>
+<figure id="fig-tech-stocks-good-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend"><img src="https://cdn.mcp32.com/img/2026/12/179795720104d642.png" alt="改良版：图例和线条颜色顺序匹配 (且选色兼顾色觉缺陷读者) " loading="lazy"></a><figcaption>图 28：改良版：图例和线条颜色顺序匹配 (且选色兼顾色觉缺陷读者) </figcaption></figure>
 
 [Wilke (2019, p.250)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd) 还展示了 [图 28](#fig-tech-stocks-good-legend) 在不同色觉缺陷模拟下及去除饱和度后的效果 ([图 29](#fig-tech-stocks-good-legend-cvd)) ：
 
-<figure id="fig-tech-stocks-good-legend-cvd"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-legend-cvd-1.png" alt="不同色觉缺陷模拟 &amp; 去饱和度 (分别为：绿色弱，红色弱，蓝色弱，去除饱和度) " loading="lazy"></a><figcaption>图 29：不同色觉缺陷模拟 &amp; 去饱和度 (分别为：绿色弱，红色弱，蓝色弱，去除饱和度) </figcaption></figure>
+<figure id="fig-tech-stocks-good-legend-cvd"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd"><img src="https://cdn.mcp32.com/img/2026/12/179795720169e23a.png" alt="不同色觉缺陷模拟 &amp; 去饱和度 (分别为：绿色弱，红色弱，蓝色弱，去除饱和度) " loading="lazy"></a><figcaption>图 29：不同色觉缺陷模拟 &amp; 去饱和度 (分别为：绿色弱，红色弱，蓝色弱，去除饱和度) </figcaption></figure>
 
 由 [图 29](#fig-tech-stocks-good-legend-cvd) 可见，[图 28](#fig-tech-stocks-good-legend) 的配色对三种色觉缺陷患者均可区分，去除饱和度后也能通过明度区分。因此图例与线条颜色顺序匹配尤为重要。
 
 此外，[Wilke (2019, p.251)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend) 还建议**去除图例，直接在折线旁标注文字** ([图 30](#fig-tech-stocks-good-no-legend)) ，可节省读者对照图例的工作量，让图表更易读。但这种做法通过 Seaborn 实现较困难，本课程中使用 [图 28](#fig-tech-stocks-good-legend) 中符合颜色顺序的图例即可。
 
-<figure id="fig-tech-stocks-good-no-legend" style="max-width:90%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-no-legend-1.png" alt="去除图例，直接在折线旁标注文字" loading="lazy"></a><figcaption>图 30：去除图例，直接在折线旁标注文字</figcaption></figure>
+<figure id="fig-tech-stocks-good-no-legend" style="max-width:90%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend"><img src="https://cdn.mcp32.com/img/2026/12/17979572024a9861.png" alt="去除图例，直接在折线旁标注文字" loading="lazy"></a><figcaption>图 30：去除图例，直接在折线旁标注文字</figcaption></figure>
 
 ## 热力图 {#热力图}
 
@@ -980,7 +980,7 @@ plt.show()
 
 根据 [Wilke (2019, pp. 222-225)](https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points)，含半透明点的散点图可展示数据在两个变量控制下的分布，但当数据点过多、过密时，散点图难以展示整体分布 (见 [图 34](#fig-nycflights-points): 点密度高的区域显示为均匀深色斑点，密度低的区域几乎不可见) 。
 
-<figure id="fig-nycflights-points" style="max-width:80%"><a href="https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points"><img src="https://clauswilke.com/dataviz/overlapping_points_files/figure-html/nycflights-points-1.png" alt="数据点过多、过密的散点图 (Wilke, 2019, p. 223)" loading="lazy"></a><figcaption>图 34：数据点过多、过密的散点图 (Wilke, 2019, p. 223)</figcaption></figure>
+<figure id="fig-nycflights-points" style="max-width:80%"><a href="https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points"><img src="https://cdn.mcp32.com/img/2026/12/1797957201f3278b.png" alt="数据点过多、过密的散点图 (Wilke, 2019, p. 223)" loading="lazy"></a><figcaption>图 34：数据点过多、过密的散点图 (Wilke, 2019, p. 223)</figcaption></figure>
 
 此时可改用 **二维直方图 (2D histogram)** ：将 x-y 平面细分为小矩形 (分箱，bin) ，计算落入每个分箱的数据量，并按数据量对矩形着色 (见 [图 35](#fig-2d-histogram)) ：
 

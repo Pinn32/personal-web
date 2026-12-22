@@ -135,7 +135,7 @@ Import (`tools/import_quarto.py`): 54 pages from Quarto (en + zh × blogs 14, pr
 
 Cross references: frozen pages are converted so `@fig-`, `@tbl-`, `@lst-`, `@sec-` resolve to numbered links (cell figures and tables from Python/R, listings with `lst-cap`, kable captions, linked images, multi-line captions); checked: 0 unresolved, numbers match captions, en and zh. Heading ids follow pandoc (Chinese titles keep their characters). Plotly figures are post-processed in the browser by `static/libs/plotly-fit.js` (wraps over-wide titles, grows margins so nothing is clipped). Printed output is `pre.out`, a separate bordered box below the code (same for Python and R); Chinese body text is left-aligned, not justified (justify made gaps around inline code).
 
-Caveats: pyvis iframes (`sankey-and-network`) load vis-network from a CDN and the demo `blogs/fix-network-diagram` iframe expects `lib/bindings/utils.js` that the Quarto site does not have either (same as the live site; unverifiable in the container). The zh sankey tutorial carries a 9 MB GIF; compress it. `multivariate-plots` hot-links 10 images from clauswilke.com. `static/libs/plotly/plotly.min.js` is 4.5 MB (only loaded on pages with `libs`).
+Caveats: pyvis iframes (`sankey-and-network`) load vis-network from a CDN and the demo `blogs/fix-network-diagram` iframe expects `lib/bindings/utils.js` that the Quarto site does not have either (same as the live site; unverifiable in the container). The zh sankey tutorial carries a 9 MB GIF; compress it. `static/libs/plotly/plotly.min.js` is 4.5 MB (only loaded on pages with `libs`).
 
 Known loose ends:
 - 6 imported posts start with an inline `<style>` block copied from Quarto (e.g. `figcaption{text-align:center}`); they can be removed once checked.
@@ -150,7 +150,7 @@ Known loose ends:
 4. Change log page (the Quarto site syncs it from Notion with `scripts/sync-changelog.py`; see that repo's CLAUDE.md §8).
 5. Deploy: done (root 404 and HTTPS enforced, 2026-12-03).
 6. RSS per language, Open Graph tags, favicon, sitemap check.
-7. Mirror the 10 hot-linked clauswilke.com images in `multivariate-plots`; remove leftover inline styles.
+7. Remove leftover inline styles from 6 imported posts (clauswilke.com images already mirrored to R2, 2026-12-17).
 
 ## 7. Open decisions (ask Pinn; don't decide alone)
 

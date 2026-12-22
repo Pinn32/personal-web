@@ -126,9 +126,9 @@ When displaying multiple subplots together, each subplot should have the same ax
 
 In [Figure 5](#fig-ba-degrees-variable-y-lims), each subplot has a different y-axis range, which is easy to misread. Changing to [Figure 6](#fig-ba-degrees-fixed-y-lims) with consistent axis ranges across all subplots reduces reading difficulty.
 
-<figure id="fig-ba-degrees-variable-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-variable-y-lims"><img src="https://clauswilke.com/dataviz/multi-panel_figures_files/figure-html/BA-degrees-variable-y-lims-1.png" alt="Counter-example: inconsistent axis ranges (Wilke, 2019, p. 258)" loading="lazy"></a><figcaption>Figure 5: Counter-example: inconsistent axis ranges (Wilke, 2019, p. 258)</figcaption></figure>
+<figure id="fig-ba-degrees-variable-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-variable-y-lims"><img src="https://cdn.mcp32.com/img/2026/12/1797957200f6d119.png" alt="Counter-example: inconsistent axis ranges (Wilke, 2019, p. 258)" loading="lazy"></a><figcaption>Figure 5: Counter-example: inconsistent axis ranges (Wilke, 2019, p. 258)</figcaption></figure>
 
-<figure id="fig-ba-degrees-fixed-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-fixed-y-lims"><img src="https://clauswilke.com/dataviz/multi-panel_figures_files/figure-html/BA-degrees-fixed-y-lims-1.png" alt="Improved version: consistent axis ranges (Wilke, 2019, p. 259)" loading="lazy"></a><figcaption>Figure 6: Improved version: consistent axis ranges (Wilke, 2019, p. 259)</figcaption></figure>
+<figure id="fig-ba-degrees-fixed-y-lims"><a href="https://clauswilke.com/dataviz/multi-panel-figures.html#fig:BA-degrees-fixed-y-lims"><img src="https://cdn.mcp32.com/img/2026/12/1797957200a25e01.png" alt="Improved version: consistent axis ranges (Wilke, 2019, p. 259)" loading="lazy"></a><figcaption>Figure 6: Improved version: consistent axis ranges (Wilke, 2019, p. 259)</figcaption></figure>
 
 ## Scatter Plot {#scatter-plot}
 
@@ -301,7 +301,7 @@ These details will be further discussed in [Section 4](#sec-line-plot).
 
 [Wilke (2019, p.17)](https://clauswilke.com/dataviz/coordinate-systems-axes.html#nonlinear-axes) uses $(1, 3.16, 10, 31.6, 100)$ as an example to illustrate four number lines ([Figure 17](#fig-linear-log-scales)), where $10^{0.5} = \sqrt{10} \approx 3.16$ and $10^{1.5} \approx 31.6$.
 
-<figure id="fig-linear-log-scales" style="max-width:80%"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:linear-log-scales"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/linear-log-scales-1.png" alt="Four number lines (Wilke, 2019, p.17)" loading="lazy"></a><figcaption>Figure 17: Four number lines (Wilke, 2019, p.17)</figcaption></figure>
+<figure id="fig-linear-log-scales" style="max-width:80%"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:linear-log-scales"><img src="https://cdn.mcp32.com/img/2026/12/1797957201f139c4.png" alt="Four number lines (Wilke, 2019, p.17)" loading="lazy"></a><figcaption>Figure 17: Four number lines (Wilke, 2019, p.17)</figcaption></figure>
 
 As shown in [Figure 17](#fig-linear-log-scales), the four number lines are interpreted as follows:
 
@@ -360,11 +360,11 @@ plt.show()
 
 Because a logarithmic scale has no zero (with 1, i.e., the base raised to the power of 0, as the origin), **a logarithmic scale is well suited for displaying ratio data**. For example, [Wilke (2019, pp.18-20)](https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log) divides each county's population in Texas by the median population as the y-axis, using a logarithmic scale ([Figure 20](#fig-texas-counties-pop-ratio-log)) to show how each county's population is distributed around the median (a ratio of 1 means the county's population equals exactly the median).
 
-<figure id="fig-texas-counties-pop-ratio-log"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/texas-counties-pop-ratio-log-1.png" alt="Texas county population distribution — logarithmic scale" loading="lazy"></a><figcaption>Figure 20: Texas county population distribution — logarithmic scale</figcaption></figure>
+<figure id="fig-texas-counties-pop-ratio-log"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-log"><img src="https://cdn.mcp32.com/img/2026/12/179795720243ef97.png" alt="Texas county population distribution — logarithmic scale" loading="lazy"></a><figcaption>Figure 20: Texas county population distribution — logarithmic scale</figcaption></figure>
 
 If the data in [Figure 20](#fig-texas-counties-pop-ratio-log) were displayed with a linear scale, the origin would be 0, making it impossible to clearly show the distribution of values around 1 ([Figure 21](#fig-texas-counties-pop-ratio-lin)).
 
-<figure id="fig-texas-counties-pop-ratio-lin"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-lin"><img src="https://clauswilke.com/dataviz/coordinate_systems_axes_files/figure-html/texas-counties-pop-ratio-lin-1.png" alt="Texas county population distribution — linear scale" loading="lazy"></a><figcaption>Figure 21: Texas county population distribution — linear scale</figcaption></figure>
+<figure id="fig-texas-counties-pop-ratio-lin"><a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html#fig:texas-counties-pop-ratio-lin"><img src="https://cdn.mcp32.com/img/2026/12/1797957202a07f7b.png" alt="Texas county population distribution — linear scale" loading="lazy"></a><figcaption>Figure 21: Texas county population distribution — linear scale</figcaption></figure>
 
 ### Regression Plot {#regression-plot}
 
@@ -441,21 +441,21 @@ plt.show()
 
 In [Figure 27](#fig-tech-stocks-bad-legend), the legend and line color orders are inconsistent, which increases reading difficulty. [Wilke (2019, p.248)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend) provides a counter-example:
 
-<figure id="fig-tech-stocks-bad-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-bad-legend-1.png" alt="Counter-example: legend and line color order do not match" loading="lazy"></a><figcaption>Figure 27: Counter-example: legend and line color order do not match</figcaption></figure>
+<figure id="fig-tech-stocks-bad-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-bad-legend"><img src="https://cdn.mcp32.com/img/2026/12/17979572017f93fb.png" alt="Counter-example: legend and line color order do not match" loading="lazy"></a><figcaption>Figure 27: Counter-example: legend and line color order do not match</figcaption></figure>
 
 In contrast, [Figure 28](#fig-tech-stocks-good-legend) has matching legend and line color orders. [Wilke (2019, p.249)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend) provides the improved chart:
 
-<figure id="fig-tech-stocks-good-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-legend-1.png" alt="Improved version: legend and line color order match (and colors are accessible to color-vision-impaired readers)" loading="lazy"></a><figcaption>Figure 28: Improved version: legend and line color order match (and colors are accessible to color-vision-impaired readers)</figcaption></figure>
+<figure id="fig-tech-stocks-good-legend" style="max-width:85%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend"><img src="https://cdn.mcp32.com/img/2026/12/179795720104d642.png" alt="Improved version: legend and line color order match (and colors are accessible to color-vision-impaired readers)" loading="lazy"></a><figcaption>Figure 28: Improved version: legend and line color order match (and colors are accessible to color-vision-impaired readers)</figcaption></figure>
 
 [Wilke (2019, p.250)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd) also shows how [Figure 28](#fig-tech-stocks-good-legend) appears under simulations of different color vision deficiencies and after desaturation ([Figure 29](#fig-tech-stocks-good-legend-cvd)):
 
-<figure id="fig-tech-stocks-good-legend-cvd"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-legend-cvd-1.png" alt="Color vision deficiency simulations &amp; desaturation (deuteranopia, protanopia, tritanopia, and desaturated)" loading="lazy"></a><figcaption>Figure 29: Color vision deficiency simulations &amp; desaturation (deuteranopia, protanopia, tritanopia, and desaturated)</figcaption></figure>
+<figure id="fig-tech-stocks-good-legend-cvd"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-legend-cvd"><img src="https://cdn.mcp32.com/img/2026/12/179795720169e23a.png" alt="Color vision deficiency simulations &amp; desaturation (deuteranopia, protanopia, tritanopia, and desaturated)" loading="lazy"></a><figcaption>Figure 29: Color vision deficiency simulations &amp; desaturation (deuteranopia, protanopia, tritanopia, and desaturated)</figcaption></figure>
 
 From [Figure 29](#fig-tech-stocks-good-legend-cvd), the color scheme in [Figure 28](#fig-tech-stocks-good-legend) is distinguishable for all three types of color vision deficiencies, and remains distinguishable by lightness after desaturation. This is why matching legend and line color order is especially important.
 
 Additionally, [Wilke (2019, p.251)](https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend) recommends **removing the legend and labeling each line directly** ([Figure 30](#fig-tech-stocks-good-no-legend)), which saves readers the effort of consulting a legend and makes the chart easier to read. However, this is difficult to implement in Seaborn, so in this course it is sufficient to use a legend with colors in the correct order as in [Figure 28](#fig-tech-stocks-good-legend).
 
-<figure id="fig-tech-stocks-good-no-legend" style="max-width:90%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend"><img src="https://clauswilke.com/dataviz/redundant_coding_files/figure-html/tech-stocks-good-no-legend-1.png" alt="Remove legend and label lines directly" loading="lazy"></a><figcaption>Figure 30: Remove legend and label lines directly</figcaption></figure>
+<figure id="fig-tech-stocks-good-no-legend" style="max-width:90%"><a href="https://clauswilke.com/dataviz/redundant-coding.html#fig:tech-stocks-good-no-legend"><img src="https://cdn.mcp32.com/img/2026/12/17979572024a9861.png" alt="Remove legend and label lines directly" loading="lazy"></a><figcaption>Figure 30: Remove legend and label lines directly</figcaption></figure>
 
 ## Heatmap {#heatmap}
 
@@ -979,7 +979,7 @@ plt.show()
 
 According to [Wilke (2019, pp. 222-225)](https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points), scatter plots with semi-transparent points can show the distribution of data across two variables, but when data points are too numerous and dense, a scatter plot struggles to convey the overall distribution (see [Figure 34](#fig-nycflights-points): high-density areas appear as uniform dark blotches while low-density areas are nearly invisible).
 
-<figure id="fig-nycflights-points" style="max-width:80%"><a href="https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points"><img src="https://clauswilke.com/dataviz/overlapping_points_files/figure-html/nycflights-points-1.png" alt="Scatter plot with too many dense data points (Wilke, 2019, p. 223)" loading="lazy"></a><figcaption>Figure 34: Scatter plot with too many dense data points (Wilke, 2019, p. 223)</figcaption></figure>
+<figure id="fig-nycflights-points" style="max-width:80%"><a href="https://clauswilke.com/dataviz/overlapping-points.html#fig:nycflights-points"><img src="https://cdn.mcp32.com/img/2026/12/1797957201f3278b.png" alt="Scatter plot with too many dense data points (Wilke, 2019, p. 223)" loading="lazy"></a><figcaption>Figure 34: Scatter plot with too many dense data points (Wilke, 2019, p. 223)</figcaption></figure>
 
 In such cases, a **2D histogram** can be used instead: the x-y plane is divided into small rectangles (bins), the number of data points falling into each bin is counted, and each rectangle is colored according to that count (see [Figure 35](#fig-2d-histogram)):
 
